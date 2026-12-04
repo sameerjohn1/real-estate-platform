@@ -1,5 +1,5 @@
 import User from "../models/user.model.js";
-import bcrypt from "bcryptjs";
+import bcrypt from "bcrypt";
 import sendEmail from "../utils/sendEmail.js";
 import jwt from "jsonwebtoken";
 import crypto from "crypto";
@@ -211,12 +211,10 @@ export const resetPassword = async (req, res) => {
     });
 
     if (!user) {
-      return res
-        .status(400)
-        .json({
-          message: "Invalid or expired password reset token",
-          success: false,
-        });
+      return res.status(400).json({
+        message: "Invalid or expired password reset token",
+        success: false,
+      });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
