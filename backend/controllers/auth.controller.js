@@ -14,7 +14,7 @@ export const registerUser = async (req, res) => {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    const verficationToken = Math.floor(
+    const verificationToken = Math.floor(
       100000 + Math.random() * 900000,
     ).toString();
 
@@ -24,14 +24,14 @@ export const registerUser = async (req, res) => {
       password: hashedPassword,
       role,
       isApproved: role === "seller" ? false : true,
-      verficationToken,
+      verificationToken,
     });
 
     try {
       await sendEmail({
         email,
         subject: "Verify Your Email - Real Estate Platform",
-        message: `<p>Thank you for registering on our platform. ${verficationToken} Please use the following verification code to verify your email address:</p>`,
+        message: `<p>Thank you for registering on our platform. ${verificationToken} Please use the following verification code to verify your email address:</p>`,
       });
     } catch (emailError) {
       console.error("Error sending verification email:", emailError);
@@ -103,6 +103,40 @@ export const getMe = async (req, res) => {
       return res.status(404).json({ message: "User not found" });
     }
     res.status(200).json({ success: true, user });
+  } catch (error) {
+    res.status(500).json({ message: "Server error", error: error.message });
+  }
+};
+
+// verify email
+export const verifyEmail = async (req, res) => {
+  try {
+    const { email, code } = req.body;
+    if (!email || !code) {
+      return res
+        .status(400)
+        .json({ message: "Please provide email and verification code" });
+    }
+
+    const user = await User.findOne({ email });
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    if (user.isVerified) {
+      return res.status(400).json({ message: "Email is already verified" });
+    }
+
+    if (user.verificationToken !== code) {
+      return res.status(400).json({ message: "Invalid verification code" });
+    }
+
+    user.isVerified = true;
+    user.verificationToken = undefined;
+
+    await user.save();
+
+    res.status(200).json({ message: "Email verified successfully" });
   } catch (error) {
     res.status(500).json({ message: "Server error", error: error.message });
   }
