@@ -3,6 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import http from "http";
 import { connectDb } from "./config/db.js";
+import authRouter from "./routes/auth.routes.js";
 
 dotenv.config();
 
@@ -15,6 +16,8 @@ connectDb();
 app.use(cors());
 app.use(express.json());
 
+// routes
+app.use("/api/auth", authRouter);
 app.get("/", (req, res) => {
   res.send("Real Estate API is running!");
 });
