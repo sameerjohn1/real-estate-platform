@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import http from "http";
 import { connectDb } from "./config/db.js";
 import authRouter from "./routes/auth.routes.js";
+import userRouter from "./routes/user.routes.js";
 
 dotenv.config();
 
@@ -18,6 +19,8 @@ app.use(express.json());
 
 // routes
 app.use("/api/auth", authRouter);
+app.use("/api/user", userRouter);
+
 app.get("/", (req, res) => {
   res.send("Real Estate API is running!");
 });
