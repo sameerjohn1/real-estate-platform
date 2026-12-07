@@ -1,5 +1,5 @@
-import User from "../models/user.model";
-import { uploadToCloudinary } from "../utils/uploadToCloudinary";
+import User from "../models/user.model.js";
+import { uploadToCloudinary } from "../utils/uploadToCloudinary.js";
 
 // get profile
 export const getProfile = async (req, res) => {
