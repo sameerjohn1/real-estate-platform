@@ -2,6 +2,7 @@ import Property from "../models/property.model.js";
 import Inquiry from "../models/inquiry.model.js";
 
 import { uploadToCloudinary } from "../utils/uploadToCloudinary.js";
+import cloduinary from "../config/cloudinary.js";
 
 // add property
 export const addProperty = async (req, res) => {
@@ -139,6 +140,37 @@ export const updateProperty = async (req, res) => {
       message: "Property updated",
       property,
     });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+export const deleteProperty = async (req, res) => {
+  try {
+    const property = await Property.findById(req.params.id);
+    if (!property) {
+      return res.status(404).json({
+        success: false,
+        message: "Property not found",
+      });
+    }
+
+    if (property.seller.toString() !== req.user._id.toString()) {
+      return res
+        .status(403)
+        .json({ success: false, message: "Not authorized" });
+    }
+
+    for (let imageUrl of property.images) {
+      const publicId = imageUrl.split("/").pop().split("-")[0];
+      await cloduinary.uploader.destroy("properties/" + publicId);
+    }
+
+    await property.deleteOne();
+    res.json({ success: true, message: "Property deleted successfully" });
   } catch (error) {
     res.status(500).json({
       success: false,
