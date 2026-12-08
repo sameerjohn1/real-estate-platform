@@ -178,3 +178,35 @@ export const deleteProperty = async (req, res) => {
     });
   }
 };
+
+export const updatePropertyStatus = async (req, res) => {
+  try {
+    const property = await Property.findById(req.params.id);
+    if (!property) {
+      return res.status(404).json({
+        success: false,
+        message: "Property not found",
+      });
+    }
+
+    if (property.seller.toString() !== req.user._id.toString()) {
+      return res
+        .status(403)
+        .json({ success: false, message: "Not authorized" });
+    }
+
+    property.status = req.body.status;
+    await property.save();
+
+    res.json({
+      success: true,
+      message: "Property status updated successfully",
+      property,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
