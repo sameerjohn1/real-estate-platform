@@ -66,3 +66,83 @@ export const getMyProperties = async (req, res) => {
     });
   }
 };
+
+// update property
+export const updateProperty = async (req, res) => {
+  try {
+    const property = await Property.findById(req.params.id);
+    if (!property) {
+      return res.status(404).json({
+        success: false,
+        message: "Property not found",
+      });
+    }
+
+    if (property.seller.toString() !== req.user._id.toString()) {
+      return res.status(403).json({
+        success: false,
+        message: "Not authorized",
+      });
+    }
+
+    const fields = [
+      "title",
+      "description",
+      "price",
+      "city",
+      "area",
+      "pincode",
+      "propertyType",
+      "bhk",
+      "bathrooms",
+      "areaSize",
+      "furnishing",
+      "status",
+      "amenities",
+    ];
+    fields.forEach((field) => {
+      if (req.body[field] !== undefined) {
+        if (field === "amenities" && typeof req.body[field] === "string") {
+          try {
+            property[field] = JSON.parse(req.body[field]);
+          } catch (e) {
+            property[field] = req.body[field].split(",");
+          }
+        } else {
+          property[field] = req.body[field];
+        }
+      }
+    });
+
+    if (req.body.existingImages) {
+      try {
+        const existing = JSON.parse(req.body.existingImages);
+        property.images = Array.isArray(existing) ? existing : property.images;
+      } catch (e) {
+        console.error("Failed to parse existingImages:", e);
+      }
+    }
+
+    if (req.files && req.files.length > 0) {
+      let newImages = [];
+      for (let file of req.files) {
+        const result = await uploadToCloudinary(file.buffer, "properties");
+        newImages.push(result.secure_url);
+      }
+      property.images = [...property.images, ...newImages];
+    }
+
+    await property.save();
+
+    res.json({
+      success: true,
+      message: "Property updated",
+      property,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
