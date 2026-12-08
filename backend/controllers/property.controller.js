@@ -50,3 +50,19 @@ export const addProperty = async (req, res) => {
     });
   }
 };
+
+// get seller properties
+export const getMyProperties = async (req, res) => {
+  try {
+    const properties = await Property.find({
+      seller: req.user._id,
+    });
+
+    res.json({ success: true, properties });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
