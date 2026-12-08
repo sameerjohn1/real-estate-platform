@@ -395,3 +395,27 @@ export const getSellerDashboard = async (req, res) => {
     });
   }
 };
+
+// get properties counts by type
+export const getPropertyCounts = async (req, res) => {
+  try {
+    //GET PROPERTY COUNTS BY TYPE
+    const counts = await Property.aggregate([
+      { $match: { status: "sale" } },
+      { $group: { _id: "$propertyType", count: { $sum: 1 } } },
+    ]);
+
+    const formattedCounts = counts.reduce((acc, curr) => {
+      acc[curr._id] = curr.count;
+      return acc;
+    }, {});
+
+    res.json({ success: true, counts: formattedCounts });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Internal server error while fetching properties",
+      error: error.message,
+    });
+  }
+};
