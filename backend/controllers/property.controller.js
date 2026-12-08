@@ -351,3 +351,47 @@ export const getPropertyDetails = async (req, res) => {
     });
   }
 };
+
+// seller dashboard
+export const getSellerDashboard = async (req, res) => {
+  try {
+    const sellerId = req.user._id;
+    const totalProperties = await Property.countDocuments({ seller: sellerId });
+    const activeListings = await Property.countDocuments({
+      seller: sellerId,
+      status: "sale",
+    });
+
+    const soldProperties = await Property.countDocuments({
+      seller: sellerId,
+      status: "sold",
+    });
+
+    const totalInquiries = await Inquiry.countDocuments({ seller: sellerId });
+
+    // calculate total number of views
+    const viewsData = await Property.aggregate([
+      { $match: { seller: sellerId } },
+      { $group: { _id: null, totalViews: { $num: "$views" } } },
+    ]);
+
+    const totalViews = viewsData.length > 0 ? viewsData[0].totalViews : 0;
+
+    res.json({
+      success: true,
+      stats: {
+        totalProperties,
+        activeListings,
+        soldProperties,
+        totalInquiries,
+        totalViews,
+      },
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Internal server error while fetching properties",
+      error: error.message,
+    });
+  }
+};
