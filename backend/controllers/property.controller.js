@@ -372,7 +372,7 @@ export const getSellerDashboard = async (req, res) => {
     // calculate total number of views
     const viewsData = await Property.aggregate([
       { $match: { seller: sellerId } },
-      { $group: { _id: null, totalViews: { $num: "$views" } } },
+      { $group: { _id: null, totalViews: { $sum: "$views" } } },
     ]);
 
     const totalViews = viewsData.length > 0 ? viewsData[0].totalViews : 0;
