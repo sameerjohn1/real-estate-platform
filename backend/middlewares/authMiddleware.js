@@ -3,31 +3,44 @@ import User from "../models/user.model.js";
 
 export const protect = async (req, res, next) => {
   try {
-    let token;
-    if (
-      req.headers.authorization &&
-      req.headers.authorization.startsWith("Bearer")
-    ) {
-      token = req.headers.authorization.split(" ")[1];
-      if (!token) {
-        return res
-          .status(401)
-          .json({ success: false, message: "Not authorized, no token" });
-      }
+    const authHeader = req.headers.authorization;
 
-      const decoded = jwt.verify(token, process.env.JWT_SECRET);
-      req.user = await User.findById(decoded.id).select("-password");
-
-      if (req.user && req.user.isBlocked) {
-        return res.status(403).json({ message: "User is blocked" });
-      }
-
-      next();
-    } else {
-      return res.status(401).json({ message: "Not authorized, no token" });
+    if (!authHeader) {
+      return res
+        .status(401)
+        .json({ success: false, message: "Not authorized, no token" });
     }
+
+    // case-insensitive "Bearer" and tolerant of extra whitespace
+    const [scheme, token] = authHeader.trim().split(/\s+/);
+
+    if (!token || scheme.toLowerCase() !== "bearer") {
+      return res.status(401).json({
+        success: false,
+        message: "Not authorized, token must be in 'Bearer <token>' format",
+      });
+    }
+
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    req.user = await User.findById(decoded.id).select("-password");
+
+    if (!req.user) {
+      return res
+        .status(401)
+        .json({ success: false, message: "Not authorized, user not found" });
+    }
+
+    if (req.user.isBlocked) {
+      return res
+        .status(403)
+        .json({ success: false, message: "User is blocked" });
+    }
+
+    next();
   } catch (error) {
-    return res.status(401).json({ message: "Not authorized, token failed" });
+    return res
+      .status(401)
+      .json({ success: false, message: "Not authorized, token failed" });
   }
 };
 
