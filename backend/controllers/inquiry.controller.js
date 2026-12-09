@@ -27,3 +27,19 @@ export const sendInquiry = async (req, res) => {
     res.status(500).json({ success: false, message: error.message });
   }
 };
+
+// seller views inquiries
+export const getSellerInquiry = async (req, res) => {
+  try {
+    const inquiries = await Inquiry.find({
+      seller: req.user._id,
+    })
+      .populate("buyer", "name email phone")
+      .populate("property", "title price images city")
+      .sort({ createdAt: -1 });
+
+    res.json({ success: true, count: inquiries.length, inquiries });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
