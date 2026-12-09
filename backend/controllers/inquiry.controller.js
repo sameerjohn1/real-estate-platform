@@ -43,3 +43,25 @@ export const getSellerInquiry = async (req, res) => {
     res.status(500).json({ success: false, message: error.message });
   }
 };
+
+export const markAsRead = async (req, res) => {
+  try {
+    const inquiry = await Inquiry.findById(req.params.id);
+    if (!inquiry) {
+      return res.status(404).json({
+        success: false,
+        message: "Inquiry not found",
+      });
+    }
+
+    inquiry.isRead = true;
+    await inquiry.save();
+
+    res.json({
+      success: true,
+      message: "Marked as read",
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
