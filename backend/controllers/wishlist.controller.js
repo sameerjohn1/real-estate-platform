@@ -1,0 +1,34 @@
+import Wishlist from "../models/wishlist.model.js";
+
+export const addWishlist = async (req, res) => {
+  try {
+    const propertyId = req.params.propertyId;
+
+    const existing = await Wishlist.findOne({
+      user: req.user._id,
+      property: propertyId,
+    });
+
+    if (existing) {
+      return res.status(200).json({
+        success: true,
+        message: "Already in wishlist",
+      });
+    }
+
+    await Wishlist.create({
+      user: req.user._id,
+      property: propertyId,
+    });
+
+    res.status(201).json({
+      success: true,
+      message: "Added to wishlist",
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
