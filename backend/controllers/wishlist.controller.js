@@ -32,3 +32,18 @@ export const addWishlist = async (req, res) => {
     });
   }
 };
+
+export const getWishlist = async (req, res) => {
+  try {
+    const data = await Wishlist.find({
+      user: req.user._id,
+    }).populate("property");
+
+    res.status(200).json(data);
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
