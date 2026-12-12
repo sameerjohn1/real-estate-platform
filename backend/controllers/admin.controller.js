@@ -34,3 +34,18 @@ export const blockUser = async (req, res) => {
       .json({ success: false, message: "Failed to fetch contacts" });
   }
 };
+
+export const deleteUser = async (req, res) => {
+  try {
+    await User.findByIdAndDelete(req.params.id);
+
+    res.json({
+      success: true,
+      message: "User deleted successfully",
+    });
+  } catch (error) {
+    res
+      .status(500)
+      .json({ success: false, message: "Failed to fetch contacts" });
+  }
+};
