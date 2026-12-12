@@ -49,3 +49,18 @@ export const deleteUser = async (req, res) => {
       .json({ success: false, message: "Failed to fetch contacts" });
   }
 };
+
+export const getAllProperties = async (req, res) => {
+  try {
+    const properties = await Property.find().populate("seller", "name email");
+    res.json({
+      success: true,
+      count: properties.length,
+      properties,
+    });
+  } catch (error) {
+    res
+      .status(500)
+      .json({ success: false, message: "Failed to fetch contacts" });
+  }
+};
