@@ -131,3 +131,23 @@ export const getDashboardStats = async (req, res) => {
     });
   }
 };
+
+export const getPendingSeller = async (req, res) => {
+  try {
+    const pendingSellers = await User.find({
+      role: "seller",
+      isApproved: false,
+    }).select("-password");
+
+    res.json({
+      success: true,
+      count: pendingSellers.length,
+      pendingSellers,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
