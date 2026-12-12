@@ -16,3 +16,21 @@ export const getAllUsers = async (req, res) => {
       .json({ success: false, message: "Failed to fetch contacts" });
   }
 };
+
+export const blockUser = async (req, res) => {
+  try {
+    const user = await User.findById(req.params.id);
+    user.isBlocked = !user.isBlocked;
+    await user.save();
+
+    res.json({
+      success: true,
+      message: user.isBlocked ? "User Blocked" : "User unblocked",
+      isBlocked: user.isBlocked,
+    });
+  } catch (error) {
+    res
+      .status(500)
+      .json({ success: false, message: "Failed to fetch contacts" });
+  }
+};
