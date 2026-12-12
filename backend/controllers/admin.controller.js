@@ -80,3 +80,24 @@ export const deleteProperty = async (req, res) => {
     });
   }
 };
+
+export const getAllInquiries = async (req, res) => {
+  try {
+    const inquiries = await Inquiry.find()
+      .populate("buyer", "name email")
+      .populate("seller", "name email")
+      .populate("property", "title price")
+      .sort({ createdAt: -1 });
+
+    res.json({
+      success: true,
+      count: inquiries.length,
+      inquiries,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
