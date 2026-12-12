@@ -101,3 +101,33 @@ export const getAllInquiries = async (req, res) => {
     });
   }
 };
+
+export const getDashboardStats = async (req, res) => {
+  try {
+    const totalUsers = await User.countDocuments();
+    const totalProperties = await Property.countDocuments();
+
+    const activeListings = await Property.countDocuments({
+      status: "sale",
+    });
+
+    const soldProperties = await Property.countDocuments({
+      status: "sold",
+    });
+
+    res.json({
+      success: true,
+      stats: {
+        totalUsers,
+        totalProperties,
+        activeListings,
+        soldProperties,
+      },
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
