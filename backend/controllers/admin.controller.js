@@ -151,3 +151,29 @@ export const getPendingSeller = async (req, res) => {
     });
   }
 };
+
+export const approveSeller = async (req, res) => {
+  try {
+    const seller = await User.findById(req.params.id);
+    if (!seller || seller.role !== "seller") {
+      return res.status(404).json({
+        success: false,
+        message: "You are not a seller or seller not found.",
+      });
+    }
+
+    seller.isApproved = true;
+    await seller.save();
+
+    res.json({
+      success: true,
+      message: "Seller approved successfully",
+      seller,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
