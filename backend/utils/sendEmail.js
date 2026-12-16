@@ -37,7 +37,7 @@ const sendEmail = async (options) => {
       );
     }
   } catch (error) {
-    console.error("Error sending email:", error);
+    console.error("Error sending email:", error.message);
   }
 };
 

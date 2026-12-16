@@ -52,3 +52,41 @@ chatRouter.post("/start", async (req, res) => {
     });
   }
 });
+
+chatRouter.post("/send", async (req, res) => {
+  try {
+    const { chatId, text, images } = req.body;
+    const userId = req.user.id;
+
+    const chat = await Chat.findById(chatId);
+    if (!chat) {
+      return res.status(404).json({
+        message: "Chat not found",
+      });
+    }
+
+    if (chat.buyer.toString() !== userId && chat.seller.toString() !== userId) {
+      return res.status(403).json({
+        message: "Not authorized to send message in this chat",
+      });
+    }
+
+    const newMessage = {
+      sender: userId,
+      text,
+      image,
+      createdAt: new Date(),
+    };
+    chat.messages.push(newMessage);
+    await chat.save();
+
+    const savedMessages = chat.messages[chat.messages.length - 1];
+    res.json({ chat, newMessage: savedMessages });
+  } catch (err) {
+    res.status(500).json({
+      message: "Error in sending messages",
+      error: err.message,
+    });
+  }
+});
+
