@@ -55,7 +55,7 @@ chatRouter.post("/start", async (req, res) => {
 
 chatRouter.post("/send", async (req, res) => {
   try {
-    const { chatId, text, images } = req.body;
+    const { chatId, text, image } = req.body;
     const userId = req.user.id;
 
     const chat = await Chat.findById(chatId);
@@ -90,3 +90,23 @@ chatRouter.post("/send", async (req, res) => {
   }
 });
 
+// to get chats for user
+chatRouter.get("/user", async (req, res) => {
+  try {
+    const userId = req.user._id;
+    const chats = await Chat.find({
+      $or: [{ buyer: userId }, { seller: userId }],
+    })
+      .populate("buyer", "name email profilePic")
+      .populate("seller", "name email profilePic")
+      .populate("property", "title price images")
+      .sort({ updatedAt: -1 });
+
+    res.json(chats);
+  } catch (err) {
+    res.status(500).json({
+      message: "Error fetching user chats",
+      error: err.message,
+    });
+  }
+});
