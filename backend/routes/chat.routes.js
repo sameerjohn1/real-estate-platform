@@ -116,7 +116,7 @@ chatRouter.get("/:chatId", async (req, res) => {
   try {
     const chat = await Chat.findById(req.params.chatId).populate(
       "messages.sender",
-      "name profilePic"
+      "name profilePic",
     );
 
     if (!chat) {
@@ -125,13 +125,42 @@ chatRouter.get("/:chatId", async (req, res) => {
 
     const userId = req.user._id.toString();
     if (chat.buyer.toString() !== userId && chat.seller.toString() !== userId) {
-      return res.status(403).json({ message: "Not authorized to access this chat." });
+      return res
+        .status(403)
+        .json({ message: "Not authorized to access this chat." });
     }
 
     res.json(chat);
   } catch (err) {
     res.status(500).json({
       message: "Error fetching chat messages",
+      error: err.message,
+    });
+  }
+});
+
+// delete
+chatRouter.delete("/:chatId", async (req, res) => {
+  try {
+    const userId = req.user._id;
+    const chat = await Chat.findById(req.params.chatId);
+
+    if (!chat) {
+      return res.status(404).json({ message: "Chat not found." });
+    }
+
+    if (
+      chat.buyer.toString() !== userId.toString() &&
+      chat.seller.toString() !== userId.toString()
+    ) {
+      return res.status(403).json({ message: "Not Authorized" });
+    }
+
+    await Chat.findByIdAndDelete(req.params.chatId);
+    res.json({ message: "Chat deleted successfully" });
+  } catch (err) {
+    res.status(500).json({
+      message: "Error deleting chat messages",
       error: err.message,
     });
   }
