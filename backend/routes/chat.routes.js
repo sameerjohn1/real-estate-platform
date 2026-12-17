@@ -165,3 +165,35 @@ chatRouter.delete("/:chatId", async (req, res) => {
     });
   }
 });
+
+chatRouter.delete("/:chatId/message/messageId", async (req, res) => {
+  try {
+    const userId = req.user._id;
+    const chat = await Chat.findById(req.params.chatId);
+
+    if (!chat) {
+      return res.status(404).json({ message: "Chat not found." });
+    }
+
+    const message = chat.messages.id(req.params.messageId);
+    if (!message) return res.status(404).json({ message: "Message not found" });
+
+    if (message.sender.toString() !== userId.toString()) {
+      return res
+        .status(403)
+        .json({ message: "Not authorize to delete message" });
+    }
+
+    chat.messages.pull(req.params.messageId);
+    await chat.save();
+
+    res.json({ message: "Message deleted successfully!", chat });
+  } catch (error) {
+    res.status(500).json({
+      message: "Error deleting chat messages",
+      error: err.message,
+    });
+  }
+});
+
+export default chatRouter;
