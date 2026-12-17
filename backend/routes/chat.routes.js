@@ -110,3 +110,29 @@ chatRouter.get("/user", async (req, res) => {
     });
   }
 });
+
+// to get chat by id
+chatRouter.get("/:chatId", async (req, res) => {
+  try {
+    const chat = await Chat.findById(req.params.chatId).populate(
+      "messages.sender",
+      "name profilePic"
+    );
+
+    if (!chat) {
+      return res.status(404).json({ message: "Chat not found." });
+    }
+
+    const userId = req.user._id.toString();
+    if (chat.buyer.toString() !== userId && chat.seller.toString() !== userId) {
+      return res.status(403).json({ message: "Not authorized to access this chat." });
+    }
+
+    res.json(chat);
+  } catch (err) {
+    res.status(500).json({
+      message: "Error fetching chat messages",
+      error: err.message,
+    });
+  }
+});
