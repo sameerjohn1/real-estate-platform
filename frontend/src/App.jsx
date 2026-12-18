@@ -1,8 +1,14 @@
-import logo from "./assets/logo.png";
+import { Routes, Route } from "react-router-dom";
 import Home from "./components/Home";
 
 const App = () => {
-  return <Home />;
+  return (
+    <div>
+      <Routes>
+        <Route path="/" element={<Home />} />
+      </Routes>
+    </div>
+  );
 };
 
 export default App;
