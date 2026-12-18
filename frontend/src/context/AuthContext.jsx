@@ -92,7 +92,43 @@ export const AuthProvider = ({ children }) => {
     navigate("/login");
   };
 
-  return <AuthContext.Provider></AuthContext.Provider>;
+  const refreshUser = async () => {
+    if (!token) return;
+    try {
+      const res = await axios.get(`${API_URL}/api/auth/me`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      if (res.data.success) {
+        const updatedUser = res.data.user;
+        setUser(updatedUser);
+        const storage = localStorage.getItem("token")
+          ? localStorage
+          : sessionStorage;
+
+        storage.setItem("user", JSON.stringify(updatedUser));
+      }
+    } catch (error) {
+      console.error("Failed to refresh the user:", error);
+    }
+  };
+
+  return (
+    <AuthContext.Provider
+      value={{
+        user,
+        setUser,
+        token,
+        loading,
+        login,
+        register,
+        logout,
+        refreshUser,
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
 };
 
 export const useAuth = () => useContext(AuthContext);
