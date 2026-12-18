@@ -65,6 +65,22 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  // register
+  const register = async (userData) => {
+    try {
+      const res = await axios.post(`${API_URL}/api/auth/register`, userData);
+      return {
+        success: true,
+        message: res.data.message,
+      };
+    } catch (error) {
+      return {
+        success: false,
+        message: error.response?.data?.message || "Registration failed",
+      };
+    }
+  };
+
   return <AuthContext.Provider></AuthContext.Provider>;
 };
 
