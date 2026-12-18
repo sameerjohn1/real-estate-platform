@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import axios from "axios";
 import API_URL from "../config";
 import { useNavigate } from "react-router-dom";
@@ -40,6 +40,30 @@ export const AuthProvider = ({ children }) => {
 
     return () => axios.interceptors.response.eject(interceptor);
   }, [token]);
+
+  //   login
+  const login = async (email, password) => {
+    try {
+      const res = await axios.post(`${API_URL}/api/auth/login`, {
+        email,
+        password,
+      });
+
+      const { token, user } = res.data;
+      setToken(token);
+      setUser(user);
+
+      localStorage.setItem("token", token);
+      localStorage.setItem("user", JSON.stringify(user));
+
+      return { success: true };
+    } catch (error) {
+      return {
+        success: false,
+        message: error.response?.data?.message || "Login Denied or failed",
+      };
+    }
+  };
 
   return <AuthContext.Provider></AuthContext.Provider>;
 };
