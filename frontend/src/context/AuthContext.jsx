@@ -81,6 +81,17 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  // logout
+  const logout = async () => {
+    setToken(null);
+    setUser(null);
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    navigate("/login");
+  };
+
   return <AuthContext.Provider></AuthContext.Provider>;
 };
 
