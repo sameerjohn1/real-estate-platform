@@ -26,7 +26,7 @@ export default function Navbar() {
       transition={{ duration: 0.35, ease: "easeOut" }}
     >
       <a href="#top" className="nav__logo">
-        Maskan
+        RealEstate
       </a>
       <nav className="nav__links">
         {links.map(([label, href]) => (
