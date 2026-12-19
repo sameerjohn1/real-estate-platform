@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -8,7 +8,24 @@ export default function Navbar() {
   const [hidden, setHidden] = useState(false);
   const [compact, setCompact] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const userMenuRef = useRef(null);
   const { user, logout } = useAuth();
+
+  useEffect(() => {
+    const onDocClick = (e) => {
+      if (userMenuRef.current && !userMenuRef.current.contains(e.target)) {
+        setUserMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onDocClick);
+    return () => document.removeEventListener("mousedown", onDocClick);
+  }, []);
+
+  const avatar = (user?.name || user?.email || "U")
+    .trim()
+    .charAt(0)
+    .toUpperCase();
 
   const links = user
     ? [
@@ -69,13 +86,39 @@ export default function Navbar() {
 
         <div className="hidden shrink-0 items-center gap-2 min-[721px]:flex">
           {user ? (
-            <button
-              type="button"
-              onClick={logout}
-              className="cursor-pointer rounded-full border-0 bg-brass px-5 py-3 font-semibold text-night transition-transform hover:scale-105"
-            >
-              Logout
-            </button>
+            <div className="relative" ref={userMenuRef}>
+              <button
+                type="button"
+                onClick={() => setUserMenuOpen((v) => !v)}
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-brass/50 bg-brass/15 font-semibold text-brass"
+                aria-label="Open user menu"
+                aria-expanded={userMenuOpen}
+              >
+                {avatar}
+              </button>
+              {userMenuOpen && (
+                <div className="absolute right-0 top-[calc(100%+0.75rem)] w-64 rounded-2xl border border-[rgba(233,228,218,0.15)] bg-[rgba(14,26,36,0.96)] p-3 shadow-2xl backdrop-blur-[14px]">
+                  <div className="border-b border-stone/10 px-2 pb-3">
+                    <p className="truncate text-sm font-semibold text-stone">
+                      {user.name || "User"}
+                    </p>
+                    <p className="truncate text-xs text-stone/65">
+                      {user.email}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setUserMenuOpen(false);
+                      logout();
+                    }}
+                    className="mt-3 w-full cursor-pointer rounded-full bg-brass px-4 py-2.5 text-sm font-semibold text-night transition-transform hover:scale-[1.02]"
+                  >
+                    Logout
+                  </button>
+                </div>
+              )}
+            </div>
           ) : (
             <>
               <Link
@@ -146,20 +189,35 @@ export default function Navbar() {
             </Link>
           ))}
 
-          <div className="mt-2 flex gap-2 border-t border-stone/10 pt-4">
+          <div className="mt-2 border-t border-stone/10 pt-4">
             {user ? (
-              <button
-                type="button"
-                onClick={() => {
-                  closeMenu();
-                  logout();
-                }}
-                className="w-full rounded-full bg-brass px-5 py-3 font-semibold text-night"
-              >
-                Logout
-              </button>
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-3 px-2">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-brass/50 bg-brass/15 font-semibold text-brass">
+                    {avatar}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-stone">
+                      {user.name || "User"}
+                    </p>
+                    <p className="truncate text-xs text-stone/65">
+                      {user.email}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    closeMenu();
+                    logout();
+                  }}
+                  className="w-full rounded-full bg-brass px-5 py-3 font-semibold text-night"
+                >
+                  Logout
+                </button>
+              </div>
             ) : (
-              <>
+              <div className="flex gap-2">
                 <Link
                   to="/login"
                   onClick={closeMenu}
@@ -174,7 +232,7 @@ export default function Navbar() {
                 >
                   Register
                 </Link>
-              </>
+              </div>
             )}
           </div>
         </nav>
