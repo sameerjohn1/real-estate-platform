@@ -1,7 +1,11 @@
+import { useCallback, useEffect, useState } from "react";
 import { motion, useScroll } from "framer-motion";
 import { Link } from "react-router-dom";
+import axios from "axios";
 import Navbar from "../components/Navbar";
 import House3D from "../components/House3D";
+import API_URL from "../config";
+import { useAuth } from "../context/AuthContext";
 
 const IMG = {
   a: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=70",
@@ -58,6 +62,59 @@ const steps = [
 
 export default function Home() {
   const { scrollYProgress } = useScroll();
+  const { user, token } = useAuth();
+  const [wishlistedIds, setWishlistedIds] = useState([]);
+
+  const fetchWishlist = useCallback(async () => {
+    if (!token) return;
+
+    try {
+      const res = await axios.get(`${API_URL}/api/wishlist`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      setWishlistedIds(
+        res.data
+          .filter((item) => item.property)
+          .map((item) => String(item.property._id)),
+      );
+    } catch (err) {
+      console.error("Failed to fetch wishlist", err);
+    }
+  }, [token]);
+
+  useEffect(() => {
+    if (user) {
+      Promise.resolve().then(fetchWishlist);
+    }
+  }, [user, fetchWishlist]);
+
+  const handleToggleWishlist = async (propertyId) => {
+    if (!token) return;
+
+    const id = String(propertyId);
+    const isWishlisted = wishlistedIds.includes(id);
+
+    try {
+      if (isWishlisted) {
+        await axios.delete(`${API_URL}/api/wishlist/${id}`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        setWishlistedIds((prev) => prev.filter((item) => item !== id));
+      } else {
+        await axios.post(
+          `${API_URL}/api/wishlist/${id}`,
+          {},
+          { headers: { Authorization: `Bearer ${token}` } },
+        );
+        setWishlistedIds((prev) => [...prev, id]);
+      }
+    } catch (err) {
+      console.error("Failed to toggle wishlist:", err);
+    }
+  };
+
+  void handleToggleWishlist;
 
   return (
     <div id="top" className="relative overflow-x-clip">
