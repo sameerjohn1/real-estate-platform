@@ -100,7 +100,7 @@ function House({ progress }) {
 
 export default function House3D({ progress }) {
   return (
-    <div className="canvas-wrap" aria-hidden="true">
+    <div className="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
       <Canvas
         shadows
         camera={{ position: [0, 2.2, 8], fov: 38 }}

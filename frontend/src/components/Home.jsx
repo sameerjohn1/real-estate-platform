@@ -1,8 +1,8 @@
 import { motion, useScroll } from "framer-motion";
+import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import House3D from "../components/House3D";
 
-// Unsplash photos — replace with your own (or your API data) any time
 const IMG = {
   a: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=70",
   b: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=70",
@@ -16,28 +16,28 @@ const listings = [
     name: "Garden House, DHA Phase 6",
     city: "Lahore",
     price: "PKR 4.8 Cr",
-    meta: "5 bed · 6 bath · 1 kanal",
+    meta: "5 bed • 6 bath • 1 kanal",
   },
   {
     img: IMG.b,
     name: "Pool Villa, Bahria Town",
     city: "Islamabad",
     price: "PKR 7.2 Cr",
-    meta: "6 bed · 7 bath · 2 kanal",
+    meta: "6 bed • 7 bath • 2 kanal",
   },
   {
     img: IMG.c,
     name: "Modern Corner, Gulberg",
     city: "Lahore",
     price: "PKR 3.9 Cr",
-    meta: "4 bed · 4 bath · 10 marla",
+    meta: "4 bed • 4 bath • 10 marla",
   },
   {
     img: IMG.d,
     name: "Courtyard Home, Clifton",
     city: "Karachi",
     price: "PKR 5.5 Cr",
-    meta: "5 bed · 5 bath · 500 yd",
+    meta: "5 bed • 5 bath • 500 yd",
   },
 ];
 
@@ -60,12 +60,13 @@ export default function Home() {
   const { scrollYProgress } = useScroll();
 
   return (
-    <div id="top" className="home">
+    <div id="top" className="relative overflow-x-clip">
       <House3D progress={scrollYProgress} />
       <Navbar />
 
-      <section className="hero">
+      <section className="relative z-[1] flex min-h-screen flex-col justify-center gap-[1.4rem] px-[6vw] pb-16 pt-28">
         <motion.h1
+          className="max-w-[14ch] font-serif text-[clamp(2.4rem,6vw,5rem)] font-bold leading-[1.08]"
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: "easeOut" }}
@@ -77,97 +78,100 @@ export default function Home() {
           before you visit.
         </motion.h1>
         <motion.p
+          className="max-w-[34ch] text-[1.15rem] opacity-80"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.8 }}
         >
           Browse verified houses, plots and apartments across Pakistan.
         </motion.p>
-        <form className="search" onSubmit={(e) => e.preventDefault()}>
+        <form className="flex max-w-[560px] gap-2 rounded-full border border-[rgba(233,228,218,0.2)] bg-[rgba(233,228,218,0.1)] p-2 backdrop-blur-[10px]" onSubmit={(e) => e.preventDefault()}>
           <input
+            className="min-w-0 flex-1 border-0 bg-transparent px-4 font-sans text-base text-stone outline-none placeholder:text-stone/60"
             placeholder="City or area, e.g. DHA Lahore"
             aria-label="Location"
           />
-          <select aria-label="Type" defaultValue="house">
-            <option value="house">House</option>
-            <option value="plot">Plot</option>
-            <option value="apartment">Apartment</option>
+          <select aria-label="Type" defaultValue="house" className="min-w-0 flex-[0_0_auto] border-0 bg-transparent px-4 font-sans text-base text-stone outline-none">
+            <option value="house" className="text-black">House</option>
+            <option value="plot" className="text-black">Plot</option>
+            <option value="apartment" className="text-black">Apartment</option>
           </select>
-          <button className="btn btn--brass">Search</button>
+          <button className="inline-block cursor-pointer rounded-full border-0 bg-brass px-[1.4rem] py-[0.8rem] font-sans text-[0.95rem] font-semibold text-night no-underline transition-transform duration-200 hover:scale-105">Search</button>
         </form>
-        <span className="hint">Scroll to open the house</span>
+        <span className="text-[0.85rem] opacity-[0.55]">Scroll to open the house</span>
       </section>
 
-      <section className="stats">
+      <section className="relative z-[1] flex flex-wrap justify-center gap-12 bg-[linear-gradient(transparent,rgba(14,26,36,0.85))] px-[6vw] py-16">
         {[
           ["12,400", "verified listings"],
           ["38", "cities covered"],
           ["2,100", "agents on the platform"],
         ].map(([n, l]) => (
           <div key={l}>
-            <b>{n}</b>
-            <span>{l}</span>
+            <b className="block font-serif text-[2.6rem] font-bold text-brass">{n}</b>
+            <span className="opacity-70">{l}</span>
           </div>
         ))}
       </section>
 
-      <section id="story" className="story">
+      <section id="story" className="relative z-[1] px-[6vw]">
         {steps.map(([t, d], i) => (
           <motion.article
             key={t}
-            className={`story__step ${i % 2 ? "right" : "left"}`}
+            className={`flex min-h-screen max-w-[440px] flex-col justify-center max-[720px]:m-0 max-[720px]:max-w-full max-[720px]:justify-end max-[720px]:pb-24 ${i % 2 ? "ml-auto" : ""}`}
             initial={{ opacity: 0, x: i % 2 ? 80 : -80 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ amount: 0.5 }}
             transition={{ duration: 0.7 }}
           >
-            <h2>{t}</h2>
-            <p>{d}</p>
+            <h2 className="font-serif text-[clamp(1.8rem,3.6vw,3rem)] font-bold leading-[1.08]">{t}</h2>
+            <p className="mt-4 text-[1.1rem] leading-[1.6] opacity-80">{d}</p>
           </motion.article>
         ))}
       </section>
 
-      <section id="properties" className="props">
-        <h2>Homes people are viewing this week</h2>
-        <div className="props__grid">
+      <section id="properties" className="relative z-[1] bg-night px-[6vw] py-24">
+        <h2 className="mb-12 max-w-[18ch] font-serif text-[clamp(1.8rem,3.6vw,3rem)] font-bold leading-[1.08]">Homes people are viewing this week</h2>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-[1.6rem] [perspective:1000px]">
           {listings.map((l, i) => (
-            <motion.a
-              href="/properties"
+            <motion.div
               key={l.name}
-              className="card"
-              style={{ marginTop: i % 2 ? 60 : 0 }}
+              className={i % 2 ? "mt-[60px] max-[720px]:!mt-0" : ""}
               initial={{ opacity: 0, y: 70, rotateX: 12 }}
               whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
               whileHover={{ y: -8, rotateY: i % 2 ? -3 : 3 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.6 }}
             >
-              <img src={l.img} alt={l.name} loading="lazy" />
-              <div>
-                <small>{l.city}</small>
-                <h3>{l.name}</h3>
-                <p>{l.meta}</p>
-                <strong>{l.price}</strong>
-              </div>
-            </motion.a>
+              <Link to="/properties" className="block overflow-hidden rounded-[18px] bg-night-2 text-inherit no-underline">
+                <img src={l.img} alt={l.name} loading="lazy" className="block aspect-[4/3] w-full object-cover" />
+                <div className="px-[1.2rem] pb-[1.4rem] pt-[1.1rem]">
+                  <small className="text-sage">{l.city}</small>
+                  <h3 className="mb-2 mt-[0.2rem] font-serif text-[1.25rem] font-bold leading-[1.08]">{l.name}</h3>
+                  <p className="mb-[0.7rem] text-[0.9rem] opacity-[0.65]">{l.meta}</p>
+                  <strong className="text-brass">{l.price}</strong>
+                </div>
+              </Link>
+            </motion.div>
           ))}
         </div>
       </section>
 
-      <section id="agents" className="cta">
-        <h2>Own a property? List it in ten minutes.</h2>
-        <p>Add photos, set your price and reach buyers in your city today.</p>
-        <a href="/signup" className="btn btn--brass">
+      <section id="agents" className="relative z-[1] flex flex-col items-center gap-[1.2rem] bg-night-2 px-[6vw] py-32 text-center">
+        <h2 className="font-serif text-[clamp(1.8rem,3.6vw,3rem)] font-bold leading-[1.08]">Own a property? List it in ten minutes.</h2>
+        <p className="opacity-75">Add photos, set your price and reach buyers in your city today.</p>
+        <Link to="/signup" className="inline-block cursor-pointer rounded-full border-0 bg-brass px-[1.4rem] py-[0.8rem] font-sans text-[0.95rem] font-semibold text-night no-underline transition-transform duration-200 hover:scale-105">
           Create a free listing
-        </a>
+        </Link>
       </section>
 
-      <footer id="contact" className="footer">
+      <footer id="contact" className="relative z-[1] flex flex-wrap justify-between gap-4 bg-night px-[6vw] py-8 text-[0.9rem] opacity-[0.85]">
         <b>Maskan</b>
         <span>
-          © {new Date().getFullYear()} Maskan Real Estate · hello@maskan.pk
+          © {new Date().getFullYear()} Maskan Real Estate • hello@maskan.pk
         </span>
       </footer>
     </div>
   );
 }
+
