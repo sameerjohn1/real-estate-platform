@@ -64,6 +64,11 @@ export default function Home() {
   const { scrollYProgress } = useScroll();
   const { user, token } = useAuth();
   const [wishlistedIds, setWishlistedIds] = useState([]);
+  const [properties, setProperties] = useState([]);
+  const [propertyCounts, setPropertyCounts] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [search, setSearch] = useState("");
 
   const fetchWishlist = useCallback(async () => {
     if (!token) return;
@@ -115,6 +120,56 @@ export default function Home() {
   };
 
   void handleToggleWishlist;
+  void properties;
+  void propertyCounts;
+
+  // to fetch the properties
+  const fetchProperties = useCallback(async (searchValue = "") => {
+    try {
+      setLoading(true);
+      const res = await axios.get(`${API_URL}/api/property?city=${searchValue}`);
+      setProperties(res.data.properties || res.data || []);
+      setError(null);
+    } catch (err) {
+      console.error("Failed to fetch properties:", err);
+      setError("Failed to load properties. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+
+    const loadHomeData = async () => {
+      try {
+        setLoading(true);
+        const [countsRes, propertiesRes] = await Promise.all([
+          axios.get(`${API_URL}/api/property/counts`),
+          axios.get(`${API_URL}/api/property?city=`),
+        ]);
+
+        if (!active) return;
+
+        if (countsRes.data.success) {
+          setPropertyCounts(countsRes.data.counts);
+        }
+        setProperties(propertiesRes.data.properties || propertiesRes.data || []);
+        setError(null);
+      } catch (err) {
+        if (!active) return;
+        console.error("Failed to load home data:", err);
+        setError("Failed to load properties. Please try again.");
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+
+    void loadHomeData();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <div id="top" className="relative overflow-x-clip">
@@ -142,20 +197,46 @@ export default function Home() {
         >
           Browse verified houses, plots and apartments across Pakistan.
         </motion.p>
-        <form className="flex max-w-[560px] gap-2 rounded-full border border-[rgba(233,228,218,0.2)] bg-[rgba(233,228,218,0.1)] p-2 backdrop-blur-[10px]" onSubmit={(e) => e.preventDefault()}>
+        <form
+          className="flex max-w-[560px] gap-2 rounded-full border border-[rgba(233,228,218,0.2)] bg-[rgba(233,228,218,0.1)] p-2 backdrop-blur-[10px]"
+          onSubmit={(e) => {
+            e.preventDefault();
+            fetchProperties(search.trim());
+          }}
+        >
           <input
             className="min-w-0 flex-1 border-0 bg-transparent px-4 font-sans text-base text-stone outline-none placeholder:text-stone/60"
             placeholder="City or area, e.g. DHA Lahore"
             aria-label="Location"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
           />
-          <select aria-label="Type" defaultValue="house" className="min-w-0 flex-[0_0_auto] border-0 bg-transparent px-4 font-sans text-base text-stone outline-none">
-            <option value="house" className="text-black">House</option>
-            <option value="plot" className="text-black">Plot</option>
-            <option value="apartment" className="text-black">Apartment</option>
+          <select
+            aria-label="Type"
+            defaultValue="house"
+            className="min-w-0 flex-[0_0_auto] border-0 bg-transparent px-4 font-sans text-base text-stone outline-none"
+          >
+            <option value="house" className="text-black">
+              House
+            </option>
+            <option value="plot" className="text-black">
+              Plot
+            </option>
+            <option value="apartment" className="text-black">
+              Apartment
+            </option>
           </select>
-          <button className="inline-block cursor-pointer rounded-full border-0 bg-brass px-[1.4rem] py-[0.8rem] font-sans text-[0.95rem] font-semibold text-night no-underline transition-transform duration-200 hover:scale-105">Search</button>
+          <button
+            type="submit"
+            className="inline-block cursor-pointer rounded-full border-0 bg-brass px-[1.4rem] py-[0.8rem] font-sans text-[0.95rem] font-semibold text-night no-underline transition-transform duration-200 hover:scale-105"
+          >
+            {loading ? "Searching..." : "Search"}
+          </button>
         </form>
-        <span className="text-[0.85rem] opacity-[0.55]">Scroll to open the house</span>
+        {error && <p className="text-sm text-red-300">{error}</p>}
+        <span className="text-[0.85rem] opacity-[0.55]">
+          Scroll to open the house
+        </span>
       </section>
 
       <section className="relative z-[1] flex flex-wrap justify-center gap-12 bg-[linear-gradient(transparent,rgba(14,26,36,0.85))] px-[6vw] py-16">
@@ -165,7 +246,9 @@ export default function Home() {
           ["2,100", "agents on the platform"],
         ].map(([n, l]) => (
           <div key={l}>
-            <b className="block font-serif text-[2.6rem] font-bold text-brass">{n}</b>
+            <b className="block font-serif text-[2.6rem] font-bold text-brass">
+              {n}
+            </b>
             <span className="opacity-70">{l}</span>
           </div>
         ))}
@@ -181,14 +264,21 @@ export default function Home() {
             viewport={{ amount: 0.5 }}
             transition={{ duration: 0.7 }}
           >
-            <h2 className="font-serif text-[clamp(1.8rem,3.6vw,3rem)] font-bold leading-[1.08]">{t}</h2>
+            <h2 className="font-serif text-[clamp(1.8rem,3.6vw,3rem)] font-bold leading-[1.08]">
+              {t}
+            </h2>
             <p className="mt-4 text-[1.1rem] leading-[1.6] opacity-80">{d}</p>
           </motion.article>
         ))}
       </section>
 
-      <section id="properties" className="relative z-[1] bg-night px-[6vw] py-24">
-        <h2 className="mb-12 max-w-[18ch] font-serif text-[clamp(1.8rem,3.6vw,3rem)] font-bold leading-[1.08]">Homes people are viewing this week</h2>
+      <section
+        id="properties"
+        className="relative z-[1] bg-night px-[6vw] py-24"
+      >
+        <h2 className="mb-12 max-w-[18ch] font-serif text-[clamp(1.8rem,3.6vw,3rem)] font-bold leading-[1.08]">
+          Homes people are viewing this week
+        </h2>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-[1.6rem] [perspective:1000px]">
           {listings.map((l, i) => (
             <motion.div
@@ -200,12 +290,24 @@ export default function Home() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.6 }}
             >
-              <Link to="/properties" className="block overflow-hidden rounded-[18px] bg-night-2 text-inherit no-underline">
-                <img src={l.img} alt={l.name} loading="lazy" className="block aspect-[4/3] w-full object-cover" />
+              <Link
+                to="/properties"
+                className="block overflow-hidden rounded-[18px] bg-night-2 text-inherit no-underline"
+              >
+                <img
+                  src={l.img}
+                  alt={l.name}
+                  loading="lazy"
+                  className="block aspect-[4/3] w-full object-cover"
+                />
                 <div className="px-[1.2rem] pb-[1.4rem] pt-[1.1rem]">
                   <small className="text-sage">{l.city}</small>
-                  <h3 className="mb-2 mt-[0.2rem] font-serif text-[1.25rem] font-bold leading-[1.08]">{l.name}</h3>
-                  <p className="mb-[0.7rem] text-[0.9rem] opacity-[0.65]">{l.meta}</p>
+                  <h3 className="mb-2 mt-[0.2rem] font-serif text-[1.25rem] font-bold leading-[1.08]">
+                    {l.name}
+                  </h3>
+                  <p className="mb-[0.7rem] text-[0.9rem] opacity-[0.65]">
+                    {l.meta}
+                  </p>
                   <strong className="text-brass">{l.price}</strong>
                 </div>
               </Link>
@@ -214,15 +316,28 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="agents" className="relative z-[1] flex flex-col items-center gap-[1.2rem] bg-night-2 px-[6vw] py-32 text-center">
-        <h2 className="font-serif text-[clamp(1.8rem,3.6vw,3rem)] font-bold leading-[1.08]">Own a property? List it in ten minutes.</h2>
-        <p className="opacity-75">Add photos, set your price and reach buyers in your city today.</p>
-        <Link to="/signup" className="inline-block cursor-pointer rounded-full border-0 bg-brass px-[1.4rem] py-[0.8rem] font-sans text-[0.95rem] font-semibold text-night no-underline transition-transform duration-200 hover:scale-105">
+      <section
+        id="agents"
+        className="relative z-[1] flex flex-col items-center gap-[1.2rem] bg-night-2 px-[6vw] py-32 text-center"
+      >
+        <h2 className="font-serif text-[clamp(1.8rem,3.6vw,3rem)] font-bold leading-[1.08]">
+          Own a property? List it in ten minutes.
+        </h2>
+        <p className="opacity-75">
+          Add photos, set your price and reach buyers in your city today.
+        </p>
+        <Link
+          to="/signup"
+          className="inline-block cursor-pointer rounded-full border-0 bg-brass px-[1.4rem] py-[0.8rem] font-sans text-[0.95rem] font-semibold text-night no-underline transition-transform duration-200 hover:scale-105"
+        >
           Create a free listing
         </Link>
       </section>
 
-      <footer id="contact" className="relative z-[1] flex flex-wrap justify-between gap-4 bg-night px-[6vw] py-8 text-[0.9rem] opacity-[0.85]">
+      <footer
+        id="contact"
+        className="relative z-[1] flex flex-wrap justify-between gap-4 bg-night px-[6vw] py-8 text-[0.9rem] opacity-[0.85]"
+      >
         <b>Maskan</b>
         <span>
           © {new Date().getFullYear()} Maskan Real Estate • hello@maskan.pk
@@ -231,4 +346,3 @@ export default function Home() {
     </div>
   );
 }
-
