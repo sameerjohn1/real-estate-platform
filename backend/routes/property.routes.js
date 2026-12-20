@@ -16,6 +16,14 @@ import { upload } from "../middlewares/uploadMiddleware.js";
 const propertyRouter = express.Router();
 
 propertyRouter.get("/", getAllProperties);
+propertyRouter.get("/counts", getPropertyCounts);
+propertyRouter.get("/my", protect, authorize("seller"), getMyProperties);
+propertyRouter.get(
+  "/seller/dashboard",
+  protect,
+  authorize("seller"),
+  getSellerDashboard,
+);
 
 propertyRouter.post(
   "/",
@@ -24,7 +32,6 @@ propertyRouter.post(
   upload.array("images", 10),
   addProperty,
 );
-propertyRouter.get("/my", protect, authorize("seller"), getMyProperties);
 propertyRouter.put(
   "/:id",
   protect,
@@ -41,14 +48,6 @@ propertyRouter.patch(
   updatePropertyStatus,
 );
 
-propertyRouter.get("/counts", getPropertyCounts);
 propertyRouter.get("/:id", getPropertyDetails);
-
-propertyRouter.get(
-  "/seller/dashboard",
-  protect,
-  authorize("seller"),
-  getSellerDashboard,
-);
 
 export default propertyRouter;
