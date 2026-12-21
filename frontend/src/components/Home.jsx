@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { motion, useScroll } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import Navbar from "../components/Navbar";
 import House3D from "../components/House3D";
+import SearchBar from "../components/commons/SearchBar";
 import API_URL from "../config";
 import { useAuth } from "../context/AuthContext";
 
@@ -68,7 +69,10 @@ export default function Home() {
   const [propertyCounts, setPropertyCounts] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [search, setSearch] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [propertyType, setPropertyType] = useState("Select Type");
+
+  const navigate = useNavigate();
 
   const fetchWishlist = useCallback(async () => {
     if (!token) return;
@@ -123,21 +127,6 @@ export default function Home() {
   void properties;
   void propertyCounts;
 
-  // to fetch the properties
-  const fetchProperties = useCallback(async (searchValue = "") => {
-    try {
-      setLoading(true);
-      const res = await axios.get(`${API_URL}/api/property?city=${searchValue}`);
-      setProperties(res.data.properties || res.data || []);
-      setError(null);
-    } catch (err) {
-      console.error("Failed to fetch properties:", err);
-      setError("Failed to load properties. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
     let active = true;
 
@@ -154,7 +143,9 @@ export default function Home() {
         if (countsRes.data.success) {
           setPropertyCounts(countsRes.data.counts);
         }
-        setProperties(propertiesRes.data.properties || propertiesRes.data || []);
+        setProperties(
+          propertiesRes.data.properties || propertiesRes.data || [],
+        );
         setError(null);
       } catch (err) {
         if (!active) return;
@@ -170,6 +161,17 @@ export default function Home() {
       active = false;
     };
   }, []);
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+
+    const params = new URLSearchParams();
+    if (searchTerm.trim()) params.append("city", searchTerm.trim());
+    if (propertyType !== "Select Type") {
+      params.append("propertyType", propertyType);
+    }
+    navigate(`/properties?${params.toString()}`);
+  };
 
   return (
     <div id="top" className="relative overflow-x-clip">
@@ -197,42 +199,15 @@ export default function Home() {
         >
           Browse verified houses, plots and apartments across Pakistan.
         </motion.p>
-        <form
-          className="flex max-w-[560px] gap-2 rounded-full border border-[rgba(233,228,218,0.2)] bg-[rgba(233,228,218,0.1)] p-2 backdrop-blur-[10px]"
-          onSubmit={(e) => {
-            e.preventDefault();
-            fetchProperties(search.trim());
-          }}
-        >
-          <input
-            className="min-w-0 flex-1 border-0 bg-transparent px-4 font-sans text-base text-stone outline-none placeholder:text-stone/60"
-            placeholder="City or area, e.g. DHA Lahore"
-            aria-label="Location"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-          <select
-            aria-label="Type"
-            defaultValue="house"
-            className="min-w-0 flex-[0_0_auto] border-0 bg-transparent px-4 font-sans text-base text-stone outline-none"
-          >
-            <option value="house" className="text-black">
-              House
-            </option>
-            <option value="plot" className="text-black">
-              Plot
-            </option>
-            <option value="apartment" className="text-black">
-              Apartment
-            </option>
-          </select>
-          <button
-            type="submit"
-            className="inline-block cursor-pointer rounded-full border-0 bg-brass px-[1.4rem] py-[0.8rem] font-sans text-[0.95rem] font-semibold text-night no-underline transition-transform duration-200 hover:scale-105"
-          >
-            {loading ? "Searching..." : "Search"}
-          </button>
-        </form>
+        <SearchBar
+          value={searchTerm}
+          onChange={setSearchTerm}
+          type={propertyType}
+          onTypeChange={setPropertyType}
+          onSubmit={handleSearch}
+          loading={loading}
+          placeholder="City or area, e.g. DHA Lahore"
+        />
         {error && <p className="text-sm text-red-300">{error}</p>}
         <span className="text-[0.85rem] opacity-[0.55]">
           Scroll to open the house
