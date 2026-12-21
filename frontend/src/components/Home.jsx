@@ -1,5 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 import { motion, useScroll } from "framer-motion";
+import {
+  HiCurrencyDollar,
+  HiHome,
+  HiLightningBolt,
+  HiOfficeBuilding,
+  HiShieldCheck,
+  HiVideoCamera,
+} from "react-icons/hi";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import Navbar from "../components/Navbar";
@@ -70,7 +78,7 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
-  const [propertyType, setPropertyType] = useState("Select Type");
+  const [propertyType, setPropertyType] = useState("Property Type");
 
   const navigate = useNavigate();
 
@@ -167,11 +175,61 @@ export default function Home() {
 
     const params = new URLSearchParams();
     if (searchTerm.trim()) params.append("city", searchTerm.trim());
-    if (propertyType !== "Select Type") {
+    if (propertyType !== "Property Type") {
       params.append("propertyType", propertyType);
     }
     navigate(`/properties?${params.toString()}`);
   };
+
+  const categories = [
+    {
+      name: "Modern Flats",
+      count: propertyCounts?.flat || 0,
+      icon: <HiOfficeBuilding size={32} />,
+      type: "flat",
+    },
+    {
+      name: "Luxury Villas",
+      count: propertyCounts?.villa || 0,
+      icon: <HiHome size={32} />,
+      type: "villa",
+    },
+    {
+      name: "Penthouse",
+      count: propertyCounts?.penthouse || 0,
+      icon: <HiOfficeBuilding size={32} />,
+      type: "penthouse",
+    },
+    {
+      name: "Commercial",
+      count: propertyCounts?.commercial || 0,
+      icon: <HiOfficeBuilding size={32} />,
+      type: "commercial",
+    },
+  ];
+
+  const features = [
+    {
+      title: "Verified Trust",
+      desc: "Every listing is strictly audited for ownership, condition, and legality.",
+      icon: <HiShieldCheck size={24} />,
+    },
+    {
+      title: "Smart Search",
+      desc: "Our AI-driven algorithms help you find the best matches based on preferences.",
+      icon: <HiLightningBolt size={24} />,
+    },
+    {
+      title: "Best Value",
+      desc: "Direct-from-owner listings and zero-commission options to ensure competitive prices.",
+      icon: <HiCurrencyDollar size={24} />,
+    },
+    {
+      title: "Virtual Tours",
+      desc: "High-definition 3D tours allow you to experience the property from home.",
+      icon: <HiVideoCamera size={24} />,
+    },
+  ];
 
   return (
     <div id="top" className="relative overflow-x-clip">
@@ -207,6 +265,13 @@ export default function Home() {
           onSubmit={handleSearch}
           loading={loading}
           placeholder="City or area, e.g. DHA Lahore"
+          typeOptions={[
+            { value: "Property Type", label: "Property Type" },
+            ...categories.map(({ type, name }) => ({
+              value: type,
+              label: name,
+            })),
+          ]}
         />
         {error && <p className="text-sm text-red-300">{error}</p>}
         <span className="text-[0.85rem] opacity-[0.55]">
@@ -227,6 +292,40 @@ export default function Home() {
             <span className="opacity-70">{l}</span>
           </div>
         ))}
+      </section>
+
+      <section
+        id="categories"
+        className="relative z-[1] bg-[linear-gradient(rgba(14,26,36,0.85),#0e1a24)] px-[6vw] py-24"
+      >
+        <h2 className="mb-12 max-w-[18ch] font-serif text-[clamp(1.8rem,3.6vw,3rem)] font-bold leading-[1.08]">
+          Explore by category
+        </h2>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-[1.6rem]">
+          {categories.map((category) => (
+            <motion.button
+              key={category.type}
+              type="button"
+              onClick={() => {
+                setPropertyType(category.type);
+                navigate(`/properties?propertyType=${category.type}`);
+              }}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5 }}
+              className="flex cursor-pointer flex-col items-start gap-4 rounded-[18px] border border-[rgba(233,228,218,0.12)] bg-night-2 px-[1.4rem] py-[1.6rem] text-left text-stone transition-transform duration-200 hover:-translate-y-1"
+            >
+              <span className="text-brass">{category.icon}</span>
+              <strong className="font-serif text-[1.35rem] font-bold">
+                {category.name}
+              </strong>
+              <span className="text-[0.9rem] text-sage">
+                {category.count} listings
+              </span>
+            </motion.button>
+          ))}
+        </div>
       </section>
 
       <section id="story" className="relative z-[1] px-[6vw]">
@@ -286,6 +385,35 @@ export default function Home() {
                   <strong className="text-brass">{l.price}</strong>
                 </div>
               </Link>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      <section
+        id="features"
+        className="relative z-[1] bg-night-2 px-[6vw] py-24"
+      >
+        <h2 className="mb-12 max-w-[18ch] font-serif text-[clamp(1.8rem,3.6vw,3rem)] font-bold leading-[1.08]">
+          Why choose Maskan
+        </h2>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-[1.6rem]">
+          {features.map((feature) => (
+            <motion.div
+              key={feature.title}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5 }}
+              className="rounded-[18px] border border-[rgba(233,228,218,0.12)] bg-night p-[1.4rem]"
+            >
+              <span className="text-brass">{feature.icon}</span>
+              <h3 className="mb-2 mt-4 font-serif text-[1.25rem] font-bold">
+                {feature.title}
+              </h3>
+              <p className="text-[0.95rem] leading-[1.6] opacity-70">
+                {feature.desc}
+              </p>
             </motion.div>
           ))}
         </div>

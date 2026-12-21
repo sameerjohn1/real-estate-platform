@@ -8,7 +8,7 @@ export default function SearchBar({
   placeholder = "Search...",
   className = "",
   typeOptions = [
-    { value: "Select Type", label: "Select Type" },
+    { value: "Property Type", label: "Property Type" },
     { value: "house", label: "House" },
     { value: "plot", label: "Plot" },
     { value: "apartment", label: "Apartment" },
