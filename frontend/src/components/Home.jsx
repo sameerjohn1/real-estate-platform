@@ -1,9 +1,25 @@
 import { useCallback, useEffect, useState } from "react";
 import { motion, useScroll } from "framer-motion";
-import { Link } from "react-router-dom";
+import {
+  HiCurrencyDollar,
+  HiHome,
+  HiLightningBolt,
+  HiOfficeBuilding,
+  HiShieldCheck,
+  HiVideoCamera,
+} from "react-icons/hi";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaTwitter,
+} from "react-icons/fa";
+import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import Navbar from "../components/Navbar";
 import House3D from "../components/House3D";
+import SearchBar from "../components/commons/SearchBar";
+import PropertyCard from "../components/commons/PropertyCard";
 import API_URL from "../config";
 import { useAuth } from "../context/AuthContext";
 
@@ -13,6 +29,8 @@ const IMG = {
   c: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=70",
   d: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=70",
 };
+
+const CARD_FALLBACK = IMG.a.replace("w=900&q=70", "w=480&q=50");
 
 const listings = [
   {
@@ -68,7 +86,10 @@ export default function Home() {
   const [propertyCounts, setPropertyCounts] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [search, setSearch] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [propertyType, setPropertyType] = useState("Select Type");
+
+  const navigate = useNavigate();
 
   const fetchWishlist = useCallback(async () => {
     if (!token) return;
@@ -119,25 +140,6 @@ export default function Home() {
     }
   };
 
-  void handleToggleWishlist;
-  void properties;
-  void propertyCounts;
-
-  // to fetch the properties
-  const fetchProperties = useCallback(async (searchValue = "") => {
-    try {
-      setLoading(true);
-      const res = await axios.get(`${API_URL}/api/property?city=${searchValue}`);
-      setProperties(res.data.properties || res.data || []);
-      setError(null);
-    } catch (err) {
-      console.error("Failed to fetch properties:", err);
-      setError("Failed to load properties. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
     let active = true;
 
@@ -154,7 +156,9 @@ export default function Home() {
         if (countsRes.data.success) {
           setPropertyCounts(countsRes.data.counts);
         }
-        setProperties(propertiesRes.data.properties || propertiesRes.data || []);
+        setProperties(
+          propertiesRes.data.properties || propertiesRes.data || [],
+        );
         setError(null);
       } catch (err) {
         if (!active) return;
@@ -170,6 +174,67 @@ export default function Home() {
       active = false;
     };
   }, []);
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+
+    const params = new URLSearchParams();
+    if (searchTerm.trim()) params.append("city", searchTerm.trim());
+    if (propertyType !== "Select Type") {
+      params.append("propertyType", propertyType);
+    }
+    navigate(`/properties?${params.toString()}`);
+  };
+
+  const categories = [
+    {
+      name: "Modern Flats",
+      count: propertyCounts?.flat || 0,
+      icon: <HiOfficeBuilding size={32} />,
+      type: "flat",
+    },
+    {
+      name: "Luxury Villas",
+      count: propertyCounts?.villa || 0,
+      icon: <HiHome size={32} />,
+      type: "villa",
+    },
+    {
+      name: "Penthouse",
+      count: propertyCounts?.penthouse || 0,
+      icon: <HiOfficeBuilding size={32} />,
+      type: "penthouse",
+    },
+    {
+      name: "Commercial",
+      count: propertyCounts?.commercial || 0,
+      icon: <HiOfficeBuilding size={32} />,
+      type: "commercial",
+    },
+  ];
+
+  const features = [
+    {
+      title: "Verified Trust",
+      desc: "Every listing is strictly audited for ownership, condition, and legality.",
+      icon: <HiShieldCheck size={24} />,
+    },
+    {
+      title: "Smart Search",
+      desc: "Our AI-driven algorithms help you find the best matches based on preferences.",
+      icon: <HiLightningBolt size={24} />,
+    },
+    {
+      title: "Best Value",
+      desc: "Direct-from-owner listings and zero-commission options to ensure competitive prices.",
+      icon: <HiCurrencyDollar size={24} />,
+    },
+    {
+      title: "Virtual Tours",
+      desc: "High-definition 3D tours allow you to experience the property from home.",
+      icon: <HiVideoCamera size={24} />,
+    },
+  ];
 
   return (
     <div id="top" className="relative overflow-x-clip">
@@ -197,42 +262,22 @@ export default function Home() {
         >
           Browse verified houses, plots and apartments across Pakistan.
         </motion.p>
-        <form
-          className="flex max-w-[560px] gap-2 rounded-full border border-[rgba(233,228,218,0.2)] bg-[rgba(233,228,218,0.1)] p-2 backdrop-blur-[10px]"
-          onSubmit={(e) => {
-            e.preventDefault();
-            fetchProperties(search.trim());
-          }}
-        >
-          <input
-            className="min-w-0 flex-1 border-0 bg-transparent px-4 font-sans text-base text-stone outline-none placeholder:text-stone/60"
-            placeholder="City or area, e.g. DHA Lahore"
-            aria-label="Location"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-          <select
-            aria-label="Type"
-            defaultValue="house"
-            className="min-w-0 flex-[0_0_auto] border-0 bg-transparent px-4 font-sans text-base text-stone outline-none"
-          >
-            <option value="house" className="text-black">
-              House
-            </option>
-            <option value="plot" className="text-black">
-              Plot
-            </option>
-            <option value="apartment" className="text-black">
-              Apartment
-            </option>
-          </select>
-          <button
-            type="submit"
-            className="inline-block cursor-pointer rounded-full border-0 bg-brass px-[1.4rem] py-[0.8rem] font-sans text-[0.95rem] font-semibold text-night no-underline transition-transform duration-200 hover:scale-105"
-          >
-            {loading ? "Searching..." : "Search"}
-          </button>
-        </form>
+        <SearchBar
+          value={searchTerm}
+          onChange={setSearchTerm}
+          type={propertyType}
+          onTypeChange={setPropertyType}
+          onSubmit={handleSearch}
+          loading={loading}
+          placeholder="City or area, e.g. DHA Lahore"
+          typeOptions={[
+            { value: "Select Type", label: "Select Type" },
+            ...categories.map(({ type, name }) => ({
+              value: type,
+              label: name,
+            })),
+          ]}
+        />
         {error && <p className="text-sm text-red-300">{error}</p>}
         <span className="text-[0.85rem] opacity-[0.55]">
           Scroll to open the house
@@ -252,6 +297,69 @@ export default function Home() {
             <span className="opacity-70">{l}</span>
           </div>
         ))}
+      </section>
+
+      <section
+        id="categories"
+        className="relative z-[1] bg-[linear-gradient(rgba(14,26,36,0.85),#0e1a24)] px-[6vw] py-24"
+      >
+        <h2 className="mb-12 max-w-[18ch] font-serif text-[clamp(1.8rem,3.6vw,3rem)] font-bold leading-[1.08]">
+          Explore by category
+        </h2>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-[1.6rem]">
+          {categories.map((category) => (
+            <motion.button
+              key={category.type}
+              type="button"
+              onClick={() => {
+                setPropertyType(category.type);
+                navigate(`/properties?propertyType=${category.type}`);
+              }}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5 }}
+              className="flex cursor-pointer flex-col items-start gap-4 rounded-[18px] border border-[rgba(233,228,218,0.12)] bg-night-2 px-[1.4rem] py-[1.6rem] text-left text-stone transition-transform duration-200 hover:-translate-y-1"
+            >
+              <span className="text-brass">{category.icon}</span>
+              <strong className="font-serif text-[1.35rem] font-bold">
+                {category.name}
+              </strong>
+              <span className="text-[0.9rem] text-sage">
+                {category.count} listings
+              </span>
+            </motion.button>
+          ))}
+        </div>
+      </section>
+
+      <section
+        id="features"
+        className="relative z-[1] bg-night-2 px-[6vw] py-24"
+      >
+        <h2 className="mb-12 max-w-[18ch] font-serif text-[clamp(1.8rem,3.6vw,3rem)] font-bold leading-[1.08]">
+          Why choose RealEstate
+        </h2>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-[1.6rem]">
+          {features.map((feature) => (
+            <motion.div
+              key={feature.title}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5 }}
+              className="rounded-[18px] border border-[rgba(233,228,218,0.12)] bg-night p-[1.4rem]"
+            >
+              <span className="text-brass">{feature.icon}</span>
+              <h3 className="mb-2 mt-4 font-serif text-[1.25rem] font-bold">
+                {feature.title}
+              </h3>
+              <p className="text-[0.95rem] leading-[1.6] opacity-70">
+                {feature.desc}
+              </p>
+            </motion.div>
+          ))}
+        </div>
       </section>
 
       <section id="story" className="relative z-[1] px-[6vw]">
@@ -316,6 +424,27 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="latest" className="relative z-[1] bg-night-2 px-[6vw] py-24">
+        <h2 className="mb-12 max-w-[18ch] font-serif text-[clamp(1.8rem,3.6vw,3rem)] font-bold leading-[1.08]">
+          Latest listings
+        </h2>
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,260px))] justify-start gap-[1.4rem]">
+          {properties
+            .filter((p) => p)
+            .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+            .slice(0, 6)
+            .map((property) => (
+              <PropertyCard
+                key={property._id}
+                property={property}
+                isWishlisted={wishlistedIds.includes(String(property._id))}
+                onToggleWishlist={handleToggleWishlist}
+                fallbackImage={CARD_FALLBACK}
+              />
+            ))}
+        </div>
+      </section>
+
       <section
         id="agents"
         className="relative z-[1] flex flex-col items-center gap-[1.2rem] bg-night-2 px-[6vw] py-32 text-center"
@@ -338,10 +467,22 @@ export default function Home() {
         id="contact"
         className="relative z-[1] flex flex-wrap justify-between gap-4 bg-night px-[6vw] py-8 text-[0.9rem] opacity-[0.85]"
       >
-        <b>Maskan</b>
-        <span>
-          © {new Date().getFullYear()} Maskan Real Estate • hello@maskan.pk
-        </span>
+        <b>RealEstate</b>
+        <div className="flex items-center gap-4">
+          {[FaFacebookF, FaTwitter, FaInstagram, FaLinkedinIn].map(
+            (Icon, idx) => (
+              <button
+                key={idx}
+                type="button"
+                aria-label={`Social link ${idx + 1}`}
+                className="cursor-pointer text-brass transition-colors duration-200 hover:text-sage"
+              >
+                <Icon size={18} />
+              </button>
+            ),
+          )}
+        </div>
+        <span>© {new Date().getFullYear()} RealEstate • hello@maskan.pk</span>
       </footer>
     </div>
   );
