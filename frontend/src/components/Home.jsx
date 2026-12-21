@@ -78,7 +78,7 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
-  const [propertyType, setPropertyType] = useState("Property Type");
+  const [propertyType, setPropertyType] = useState("Select Type");
 
   const navigate = useNavigate();
 
@@ -175,7 +175,7 @@ export default function Home() {
 
     const params = new URLSearchParams();
     if (searchTerm.trim()) params.append("city", searchTerm.trim());
-    if (propertyType !== "Property Type") {
+    if (propertyType !== "Select Type") {
       params.append("propertyType", propertyType);
     }
     navigate(`/properties?${params.toString()}`);
@@ -266,7 +266,7 @@ export default function Home() {
           loading={loading}
           placeholder="City or area, e.g. DHA Lahore"
           typeOptions={[
-            { value: "Property Type", label: "Property Type" },
+            { value: "Select Type", label: "Select Type" },
             ...categories.map(({ type, name }) => ({
               value: type,
               label: name,
@@ -324,6 +324,35 @@ export default function Home() {
                 {category.count} listings
               </span>
             </motion.button>
+          ))}
+        </div>
+      </section>
+
+      <section
+        id="features"
+        className="relative z-[1] bg-night-2 px-[6vw] py-24"
+      >
+        <h2 className="mb-12 max-w-[18ch] font-serif text-[clamp(1.8rem,3.6vw,3rem)] font-bold leading-[1.08]">
+          Why choose RealEstate
+        </h2>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-[1.6rem]">
+          {features.map((feature) => (
+            <motion.div
+              key={feature.title}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5 }}
+              className="rounded-[18px] border border-[rgba(233,228,218,0.12)] bg-night p-[1.4rem]"
+            >
+              <span className="text-brass">{feature.icon}</span>
+              <h3 className="mb-2 mt-4 font-serif text-[1.25rem] font-bold">
+                {feature.title}
+              </h3>
+              <p className="text-[0.95rem] leading-[1.6] opacity-70">
+                {feature.desc}
+              </p>
+            </motion.div>
           ))}
         </div>
       </section>
@@ -391,35 +420,6 @@ export default function Home() {
       </section>
 
       <section
-        id="features"
-        className="relative z-[1] bg-night-2 px-[6vw] py-24"
-      >
-        <h2 className="mb-12 max-w-[18ch] font-serif text-[clamp(1.8rem,3.6vw,3rem)] font-bold leading-[1.08]">
-          Why choose Maskan
-        </h2>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-[1.6rem]">
-          {features.map((feature) => (
-            <motion.div
-              key={feature.title}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.5 }}
-              className="rounded-[18px] border border-[rgba(233,228,218,0.12)] bg-night p-[1.4rem]"
-            >
-              <span className="text-brass">{feature.icon}</span>
-              <h3 className="mb-2 mt-4 font-serif text-[1.25rem] font-bold">
-                {feature.title}
-              </h3>
-              <p className="text-[0.95rem] leading-[1.6] opacity-70">
-                {feature.desc}
-              </p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      <section
         id="agents"
         className="relative z-[1] flex flex-col items-center gap-[1.2rem] bg-night-2 px-[6vw] py-32 text-center"
       >
@@ -441,10 +441,8 @@ export default function Home() {
         id="contact"
         className="relative z-[1] flex flex-wrap justify-between gap-4 bg-night px-[6vw] py-8 text-[0.9rem] opacity-[0.85]"
       >
-        <b>Maskan</b>
-        <span>
-          © {new Date().getFullYear()} Maskan Real Estate • hello@maskan.pk
-        </span>
+        <b>RealEstate</b>
+        <span>© {new Date().getFullYear()} RealEstate • hello@maskan.pk</span>
       </footer>
     </div>
   );
