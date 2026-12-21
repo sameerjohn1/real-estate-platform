@@ -8,11 +8,18 @@ import {
   HiShieldCheck,
   HiVideoCamera,
 } from "react-icons/hi";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaTwitter,
+} from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import Navbar from "../components/Navbar";
 import House3D from "../components/House3D";
 import SearchBar from "../components/commons/SearchBar";
+import PropertyCard from "../components/commons/PropertyCard";
 import API_URL from "../config";
 import { useAuth } from "../context/AuthContext";
 
@@ -22,6 +29,8 @@ const IMG = {
   c: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=70",
   d: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=70",
 };
+
+const CARD_FALLBACK = IMG.a.replace("w=900&q=70", "w=480&q=50");
 
 const listings = [
   {
@@ -130,10 +139,6 @@ export default function Home() {
       console.error("Failed to toggle wishlist:", err);
     }
   };
-
-  void handleToggleWishlist;
-  void properties;
-  void propertyCounts;
 
   useEffect(() => {
     let active = true;
@@ -419,6 +424,27 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="latest" className="relative z-[1] bg-night-2 px-[6vw] py-24">
+        <h2 className="mb-12 max-w-[18ch] font-serif text-[clamp(1.8rem,3.6vw,3rem)] font-bold leading-[1.08]">
+          Latest listings
+        </h2>
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,260px))] justify-start gap-[1.4rem]">
+          {properties
+            .filter((p) => p)
+            .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+            .slice(0, 6)
+            .map((property) => (
+              <PropertyCard
+                key={property._id}
+                property={property}
+                isWishlisted={wishlistedIds.includes(String(property._id))}
+                onToggleWishlist={handleToggleWishlist}
+                fallbackImage={CARD_FALLBACK}
+              />
+            ))}
+        </div>
+      </section>
+
       <section
         id="agents"
         className="relative z-[1] flex flex-col items-center gap-[1.2rem] bg-night-2 px-[6vw] py-32 text-center"
@@ -442,6 +468,20 @@ export default function Home() {
         className="relative z-[1] flex flex-wrap justify-between gap-4 bg-night px-[6vw] py-8 text-[0.9rem] opacity-[0.85]"
       >
         <b>RealEstate</b>
+        <div className="flex items-center gap-4">
+          {[FaFacebookF, FaTwitter, FaInstagram, FaLinkedinIn].map(
+            (Icon, idx) => (
+              <button
+                key={idx}
+                type="button"
+                aria-label={`Social link ${idx + 1}`}
+                className="cursor-pointer text-brass transition-colors duration-200 hover:text-sage"
+              >
+                <Icon size={18} />
+              </button>
+            ),
+          )}
+        </div>
         <span>© {new Date().getFullYear()} RealEstate • hello@maskan.pk</span>
       </footer>
     </div>
