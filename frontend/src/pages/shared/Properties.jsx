@@ -136,6 +136,72 @@ const Properties = () => {
 
   const fetchTimer = useRef(null);
 
+  const debouncedFetch = (updatedFilters) => {
+    if (fetchTimer.current) clearTimeout(fetchTimer.current);
+    fetchTimer.current = setTimeout(() => {
+      fetchProperties(updatedFilters);
+    }, 500);
+  };
+
+  const handleCheckboxChange = (category, value) => {
+    const current = [...(filters[category] || [])];
+    const index = current.indexOf(value);
+    if (index === -1) {
+      current.push(value);
+    } else {
+      current.splice(index, 1);
+    }
+    const updatedFilters = { ...filters, [category]: current };
+    setFilters(updatedFilters);
+    fetchProperties(updatedFilters);
+  };
+
+  const handlePriceChange = (e) => {
+    const value = parseInt(e.target.value);
+    const updatedFilters = { ...filters, maxPrice: value };
+    setFilters(updatedFilters);
+    debouncedFetch(updatedFilters);
+  };
+
+  const handleBhkSelect = (value) => {
+    const updatedFilters = {
+      ...filters,
+      bhk: filters.bhk === value ? "" : value,
+    };
+    setFilters(updatedFilters);
+    fetchProperties(updatedFilters);
+  };
+
+  const handleSortChange = (e) => {
+    const newSort = e.target.value;
+    const updatedFilters = { ...filters, sort: newSort };
+    setFilters(updatedFilters);
+    fetchProperties(updatedFilters);
+  };
+
+  const applyFilters = () => {
+    if (fetchTimer.current) clearTimeout(fetchTimer.current);
+    fetchProperties(filters);
+  };
+
+  const resetFilters = () => {
+    if (fetchTimer.current) clearTimeout(fetchTimer.current);
+    const reset = {
+      city: "",
+      propertyType: [],
+      bhk: "",
+      maxPrice: 100000000,
+      amenities: [],
+      furnishing: [],
+      sort: "latest",
+    };
+    setFilters(reset);
+    navigate("/properties");
+    fetchProperties(reset);
+  };
+
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
+
   return (
     <div className={s.pageContainer}>
       <Navbar />
