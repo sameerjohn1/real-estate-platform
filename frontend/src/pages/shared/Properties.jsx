@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { propertiesStyles as s } from "../../assets/dummyStyles";
 import Navbar from "../../components/Navbar";
-import { HiFilter } from "react-icons/hi";
+import { HiFilter, HiSearch, HiX } from "react-icons/hi";
 import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import API_URL from "../../config";
@@ -200,8 +200,6 @@ const Properties = () => {
     fetchProperties(reset);
   };
 
-  const [showMobileFilters, setShowMobileFilters] = useState(false);
-
   return (
     <div className={s.pageContainer}>
       <Navbar />
@@ -214,6 +212,98 @@ const Properties = () => {
           >
             <HiFilter /> Show Filters & Search
           </button>
+        </div>
+
+        <div className={s.layout}>
+          <aside
+            className={`${s.sidebar} ${showMobileFilters ? s.sidebarVisible : s.sidebarHidden}`}
+          >
+            <div className={s.sidebarHeader}>
+              <div className={s.sidebarTitleWrapper}>
+                <HiFilter className={s.sidebarTitleIcon} />
+                <h2 className={s.sidebarTitle}>Filters</h2>
+              </div>
+              <div className={s.sidebarHeaderActions}>
+                <button onClick={resetFilters} className={s.resetButton}>
+                  Reset
+                </button>
+                <button
+                  className={s.closeMobileFilters}
+                  onClick={() => setShowMobileFilters(false)}
+                >
+                  <HiX />
+                </button>
+              </div>
+            </div>
+
+            <div className={s.filtersScrollArea}>
+              <div className={s.filterSection}>
+                <label className={s.filterLabel}>Location</label>
+                <div className={s.searchInputWrapper}>
+                  <HiSearch className={s.searchIcon} />
+
+                  <input
+                    type="text"
+                    placeholder="Search by city..."
+                    value={filters.city}
+                    onChange={(e) => {
+                      const updateFilters = {
+                        ...filters,
+                        city: e.target.value,
+                      };
+                      setFilters(updateFilters);
+                      debouncedFetch(updateFilters);
+                    }}
+                    className={s.searchInput}
+                  />
+                </div>
+              </div>
+
+              {/* Price Range */}
+              <div className={s.filterSection}>
+                <div className={s.priceHeader}>
+                  <label className={s.filterLabel}>Price Range</label>
+                  <span className={s.priceValue}>
+                    {filters.maxPrice >= 10000000
+                      ? `${(filters.maxPrice / 10000000).toFixed(2)} Cr`
+                      : `${(filters.maxPrice / 100000).toFixed(1)} L`}
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min="100000"
+                  max="100000000"
+                  step="500000"
+                  value={filters.maxPrice}
+                  onChange={handlePriceChange}
+                  className={s.priceSlider}
+                />
+                <div className={s.priceLabels}>
+                  <span>1L</span>
+                  <span>10Cr</span>
+                </div>
+              </div>
+
+              {/* property type */}
+              <div className={s.filterSection}>
+                <label className={s.filterLabel}>Property Type</label>
+                <div className={s.checkboxGroup}>
+                  {propertyTypes.map((type) => (
+                    <label key={type.value} className={s.checkboxLabel}>
+                      <input
+                        type="checkbox"
+                        checked={filters.propertyType.includes(type.value)}
+                        onChange={() =>
+                          handleCheckboxChange("propertyType", type.value)
+                        }
+                        className={s.checkbox}
+                      />
+                    </label>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </div>
