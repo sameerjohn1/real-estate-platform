@@ -912,101 +912,101 @@ export const landingPageStyles = {
 
 export const propertiesStyles = {
   // Page container
-  pageContainer: "bg-[#f8fafc] min-h-screen pb-16 pt-32 max-lg:pt-28",
-  container: "container",
+  pageContainer: "bg-night min-h-screen pb-24 pt-28 md:pt-32 text-stone font-sans",
+  container: "mx-auto max-w-350 px-4 sm:px-6 lg:px-10",
 
   // Mobile filter button
-  mobileFilterButtonWrapper: "mobile-filter-btn hidden mb-6 max-[1024px]:block",
+  mobileFilterButtonWrapper: "mb-6 lg:hidden",
   mobileFilterButton:
-    "btn btn-outline w-full flex justify-center gap-3 bg-white py-4",
+    "w-full inline-flex items-center justify-center gap-3 rounded-xl border border-stone/15 bg-night-2 px-5 py-4 text-[0.72rem] font-semibold tracking-[0.16em] uppercase text-stone/80 hover:border-stone/35 transition-colors",
 
   // Layout grid
   layout:
-    "properties-layout grid grid-cols-[minmax(280px,300px)_1fr] gap-8 max-[1024px]:grid-cols-1",
+    "grid grid-cols-1 lg:grid-cols-[minmax(280px,320px)_1fr] gap-6 lg:gap-8 items-start",
 
   // Sidebar
   sidebar:
-    "filters-sidebar scrollbar-hide bg-white rounded-[1.5rem] p-8 shadow-[0_4px_20px_rgba(0,0,0,0.03)] max-h-[calc(100vh-120px)] overflow-y-auto sticky top-[100px] border border-[#f1f5f9] z-[90] max-[1024px]:fixed max-[1024px]:max-h-screen max-[1024px]:top-0 max-[1024px]:bottom-0 max-[1024px]:w-full max-[1024px]:max-w-[350px] max-[1024px]:rounded-none max-[1024px]:transition-[left] max-[1024px]:duration-300 max-[1024px]:ease max-[1024px]:z-[2005]",
-  sidebarVisible: "max-[1024px]:left-0",
-  sidebarHidden: "max-[1024px]:-left-full",
-  sidebarHeader: "flex justify-between items-center mb-8",
-  sidebarTitleWrapper: "flex items-center gap-2",
-  sidebarTitleIcon: "text-primary",
-  sidebarTitle: "text-xl font-bold m-0",
-  sidebarHeaderActions: "flex gap-4 items-center",
+    "scrollbar-hide bg-night-2/90 backdrop-blur-sm rounded-2xl p-6 sm:p-7 border border-stone/10 shadow-[0_10px_30px_rgba(0,0,0,0.18)] max-h-[calc(100vh-120px)] overflow-y-auto sticky top-24 z-30 max-[1024px]:fixed max-[1024px]:inset-y-0 max-[1024px]:left-0 max-[1024px]:max-h-none max-[1024px]:w-[min(340px,92vw)] max-[1024px]:rounded-none max-[1024px]:border-r max-[1024px]:border-stone/10 max-[1024px]:transition-transform max-[1024px]:duration-300 max-[1024px]:ease-out max-[1024px]:z-2005",
+  sidebarVisible: "max-[1024px]:translate-x-0",
+  sidebarHidden: "max-[1024px]:-translate-x-full",
+  sidebarHeader: "flex justify-between items-center mb-7 pb-5 border-b border-stone/10",
+  sidebarTitleWrapper: "flex items-center gap-2.5",
+  sidebarTitleIcon: "text-brass",
+  sidebarTitle: "font-serif text-2xl leading-none text-stone m-0",
+  sidebarHeaderActions: "flex gap-3 items-center",
   resetButton:
-    "bg-transparent border-none text-primary text-sm font-semibold cursor-pointer",
+    "bg-transparent border-none text-sage text-[0.68rem] font-semibold tracking-[0.14em] uppercase cursor-pointer hover:text-brass transition-colors",
   closeMobileFilters:
-    "mobile-close-filters hidden max-[1024px]:flex items-center justify-center bg-[#f1f5f9] border-none p-2 rounded-full cursor-pointer",
+    "hidden max-[1024px]:inline-flex items-center justify-center bg-stone/5 border border-stone/10 p-2 rounded-full cursor-pointer text-stone/70 hover:text-stone hover:bg-stone/10",
   filtersScrollArea: "filters-scroll-area",
 
   // Filter sections
-  filterSection: "mb-8",
-  filterLabel: "block font-bold mb-3 text-[0.9375rem]",
+  filterSection: "mb-7 last:mb-0",
+  filterLabel: "block font-semibold mb-3 text-[0.68rem] tracking-[0.18em] uppercase text-stone/55",
   searchInputWrapper: "relative",
-  searchIcon: "absolute left-4 top-1/2 -translate-y-1/2 text-[#94a3b8]",
+  searchIcon: "absolute left-4 top-1/2 -translate-y-1/2 text-stone/35",
   searchInput:
-    "w-full py-3 pr-4 pl-10 rounded-xl border border-[#e2e8f0] outline-none text-sm",
-  priceHeader: "flex justify-between items-center mb-4",
-  priceValue: "text-primary font-bold text-[0.875rem]",
-  priceSlider: "w-full accent-primary cursor-pointer",
-  priceLabels: "flex justify-between mt-2 text-[#94a3b8] text-[0.75rem]",
+    "w-full py-3.5 pr-4 pl-11 rounded-xl border border-stone/10 bg-night/60 text-stone placeholder:text-stone/30 outline-none text-sm focus:border-brass/50 focus:ring-1 focus:ring-brass/30 transition-colors",
+  priceHeader: "flex justify-between items-center mb-3",
+  priceValue: "text-brass font-semibold text-[0.82rem] tracking-[0.04em]",
+  priceSlider: "w-full accent-[#c8923b] cursor-pointer",
+  priceLabels: "flex justify-between mt-2 text-stone/35 text-[0.68rem] tracking-[0.06em]",
   checkboxGroup: "flex flex-col gap-3",
   checkboxLabel:
-    "flex items-center gap-3 cursor-pointer text-sm text-[#64748b]",
-  checkbox: "w-[18px] h-[18px] cursor-pointer accent-primary",
+    "flex items-center gap-3 cursor-pointer text-sm text-stone/70 hover:text-stone transition-colors",
+  checkbox: "w-4.5 h-4.5 cursor-pointer accent-[#c8923b]",
   bhkGroup: "flex flex-wrap gap-2",
   bhkButton:
-    "flex-1 min-w-[50px] p-2 rounded-lg text-sm font-bold cursor-pointer transition-all duration-200 border border-[#e2e8f0] bg-white text-[#64748b]",
-  bhkButtonActive: "border border-primary bg-primary-light text-primary-dark",
-  bhkButtonInactive: "border border-[#e2e8f0] bg-white text-[#64748b]",
+    "min-w-13 px-3 py-2.5 rounded-lg text-[0.72rem] font-semibold tracking-[0.06em] cursor-pointer transition-all duration-200 border",
+  bhkButtonActive: "border-brass/60 bg-brass/15 text-brass",
+  bhkButtonInactive: "border-stone/10 bg-night/40 text-stone/55 hover:border-stone/25 hover:text-stone/80",
 
   // Main content
-  mainContent: "", // no extra classes
+  mainContent: "min-w-0",
   contentHeader:
-    "content-header bg-white py-5 px-8 rounded-[1.25rem] mb-8 shadow-[0_4px_20px_rgba(0,0,0,0.03)] flex justify-between items-center border border-[#f1f5f9] max-[1024px]:p-4 max-[1024px]:flex-col max-[1024px]:gap-4 max-[1024px]:items-start",
-  resultCount: "text-[#64748b] text-[0.9375rem]",
-  resultCountStrong: "text-text-main",
+    "bg-night-2/70 backdrop-blur-sm py-4 sm:py-5 px-5 sm:px-7 rounded-2xl mb-7 border border-stone/10 flex flex-col md:flex-row justify-between md:items-center gap-4",
+  resultCount: "text-stone/55 text-[0.9rem]",
+  resultCountStrong: "text-stone font-semibold",
   headerControls:
-    "view-controls flex items-center gap-6 max-[1024px]:w-full max-[1024px]:justify-between",
+    "flex items-center justify-between md:justify-end gap-4 sm:gap-6 w-full md:w-auto",
   viewModeToggle:
-    "view-mode-toggle flex gap-2 p-1 bg-[#f1f5f9] rounded-xl max-sm:hidden",
-  viewModeButton: "p-2 rounded-lg border-none cursor-pointer",
-  viewModeActive: "bg-white shadow-[0_2px_8px_rgba(0,0,0,0.05)] text-primary",
-  viewModeInactive: "bg-transparent text-[#94a3b8]",
-  sortControl: "sort-control flex items-center gap-2",
-  sortLabel: "text-sm text-[#64748b]",
+    "flex gap-1.5 p-1 bg-night/60 border border-stone/10 rounded-xl max-sm:hidden",
+  viewModeButton: "p-2.5 rounded-lg border-none cursor-pointer transition-colors",
+  viewModeActive: "bg-stone/10 text-brass",
+  viewModeInactive: "bg-transparent text-stone/35 hover:text-stone/70",
+  sortControl: "flex items-center gap-3",
+  sortLabel: "text-[0.68rem] tracking-[0.14em] uppercase text-stone/45 whitespace-nowrap",
   sortSelect:
-    "py-2 px-4 bg-white border border-[#e2e8f0] rounded-xl text-sm font-semibold cursor-pointer outline-none text-text-main appearance-auto",
+    "py-2.5 px-4 bg-night/60 border border-stone/10 rounded-xl text-sm font-medium cursor-pointer outline-none text-stone/85 focus:border-brass/40 appearance-auto min-w-42",
 
   // Skeleton loading
-  skeletonGrid: "grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-6",
-  skeletonCard: "skeleton h-[400px] rounded-[1.25rem]",
+  skeletonGrid: "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6",
+  skeletonCard: "h-100 rounded-2xl bg-stone/5 border border-stone/10 animate-pulse",
 
   // Error state
-  errorContainer: "p-16 text-center bg-white rounded-[1.5rem]",
-  errorIcon: "text-red-500 mb-4 mx-auto",
-  errorTitle: "text-text-main mb-2",
-  errorButton: "btn btn-outline",
+  errorContainer: "p-12 sm:p-16 text-center bg-night-2/60 rounded-2xl border border-red-400/15",
+  errorIcon: "text-red-400 mb-4 mx-auto",
+  errorTitle: "text-stone mb-2 font-serif text-2xl",
+  errorButton: "inline-flex items-center justify-center mt-4 px-6 py-3 rounded-xl border border-stone/20 text-stone/80 hover:border-brass/50 hover:text-brass transition-colors text-[0.72rem] tracking-[0.14em] uppercase font-semibold",
 
   // Empty state
   emptyContainer:
-    "py-24 px-8 text-center bg-white rounded-[1.5rem] border border-[#f1f5f9]",
+    "py-16 sm:py-24 px-6 text-center bg-night-2/50 rounded-2xl border border-stone/10",
   emptyIconWrapper:
-    "w-[80px] h-[80px] bg-[#f1f5f9] rounded-full flex items-center justify-center mx-auto mb-6",
-  emptyIcon: "text-[#94a3b8]",
-  emptyTitle: "text-2xl font-bold text-text-main mb-2",
-  emptyText: "text-[#64748b] max-w-[400px] mx-auto mb-8",
-  emptyButton: "btn btn-primary px-8 py-3",
+    "w-20 h-20 bg-stone/5 border border-stone/10 rounded-full flex items-center justify-center mx-auto mb-6",
+  emptyIcon: "text-stone/35",
+  emptyTitle: "font-serif text-3xl text-stone mb-3",
+  emptyText: "text-stone/55 max-w-md mx-auto mb-8 leading-relaxed",
+  emptyButton: "inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-brass text-night font-semibold text-[0.72rem] tracking-[0.14em] uppercase hover:bg-[#d9a24a] transition-colors",
 
   // Property list
-  propertyList: "property-list grid gap-6",
+  propertyList: "grid gap-6 lg:gap-7",
   propertyListGrid:
-    "grid-cols-[repeat(auto-fill,minmax(280px,1fr))] max-sm:grid-cols-1 max-sm:justify-items-center",
+    "grid-cols-1 sm:grid-cols-2 xl:grid-cols-3",
   propertyListList: "grid-cols-1",
 
   // Mobile overlay
-  mobileOverlay: "fixed inset-0 bg-black/50 z-[2004]",
+  mobileOverlay: "fixed inset-0 bg-night/70 backdrop-blur-[2px] z-2004 lg:hidden",
 };
 
 export const propertyDetailsStyles = {
