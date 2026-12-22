@@ -926,7 +926,7 @@ export const propertiesStyles = {
 
   // Sidebar
   sidebar:
-    "scrollbar-hide bg-night-2/90 backdrop-blur-sm rounded-2xl p-6 sm:p-7 border border-stone/10 shadow-[0_10px_30px_rgba(0,0,0,0.18)] max-h-[calc(100vh-120px)] overflow-y-auto sticky top-24 z-30 max-[1024px]:fixed max-[1024px]:inset-y-0 max-[1024px]:left-0 max-[1024px]:max-h-none max-[1024px]:w-[min(340px,92vw)] max-[1024px]:rounded-none max-[1024px]:border-r max-[1024px]:border-stone/10 max-[1024px]:transition-transform max-[1024px]:duration-300 max-[1024px]:ease-out max-[1024px]:z-2005",
+    "scrollbar-hide bg-night-2/90 backdrop-blur-sm rounded-2xl p-6 sm:p-7 border border-stone/10 shadow-[0_10px_30px_rgba(0,0,0,0.18)] max-h-[calc(100vh-120px)] overflow-y-auto sticky top-24 z-30 max-[1024px]:fixed max-[1024px]:inset-y-0 max-[1024px]:left-0 max-[1024px]:max-h-none max-[1024px]:w-[min(340px,92vw)] max-[1024px]:rounded-none max-[1024px]:border-r max-[1024px]:border-stone/10 max-[1024px]:transition-transform max-[1024px]:duration-300 max-[1024px]:ease-out max-[1024px]:z-[2005]",
   sidebarVisible: "max-[1024px]:translate-x-0",
   sidebarHidden: "max-[1024px]:-translate-x-full",
   sidebarHeader: "flex justify-between items-center mb-7 pb-5 border-b border-stone/10",
@@ -954,10 +954,10 @@ export const propertiesStyles = {
   checkboxGroup: "flex flex-col gap-3",
   checkboxLabel:
     "flex items-center gap-3 cursor-pointer text-sm text-stone/70 hover:text-stone transition-colors",
-  checkbox: "w-4.5 h-4.5 cursor-pointer accent-[#c8923b]",
+  checkbox: "w-[18px] h-[18px] cursor-pointer accent-[#c8923b]",
   bhkGroup: "flex flex-wrap gap-2",
   bhkButton:
-    "min-w-13 px-3 py-2.5 rounded-lg text-[0.72rem] font-semibold tracking-[0.06em] cursor-pointer transition-all duration-200 border",
+    "min-w-[52px] px-3 py-2.5 rounded-lg text-[0.72rem] font-semibold tracking-[0.06em] cursor-pointer transition-all duration-200 border",
   bhkButtonActive: "border-brass/60 bg-brass/15 text-brass",
   bhkButtonInactive: "border-stone/10 bg-night/40 text-stone/55 hover:border-stone/25 hover:text-stone/80",
 
@@ -977,11 +977,11 @@ export const propertiesStyles = {
   sortControl: "flex items-center gap-3",
   sortLabel: "text-[0.68rem] tracking-[0.14em] uppercase text-stone/45 whitespace-nowrap",
   sortSelect:
-    "py-2.5 px-4 bg-night/60 border border-stone/10 rounded-xl text-sm font-medium cursor-pointer outline-none text-stone/85 focus:border-brass/40 appearance-auto min-w-42",
+    "py-2.5 px-4 bg-night/60 border border-stone/10 rounded-xl text-sm font-medium cursor-pointer outline-none text-stone/85 focus:border-brass/40 appearance-auto min-w-[168px]",
 
   // Skeleton loading
   skeletonGrid: "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6",
-  skeletonCard: "h-100 rounded-2xl bg-stone/5 border border-stone/10 animate-pulse",
+  skeletonCard: "h-[400px] rounded-2xl bg-stone/5 border border-stone/10 animate-pulse",
 
   // Error state
   errorContainer: "p-12 sm:p-16 text-center bg-night-2/60 rounded-2xl border border-red-400/15",
@@ -1006,7 +1006,7 @@ export const propertiesStyles = {
   propertyListList: "grid-cols-1",
 
   // Mobile overlay
-  mobileOverlay: "fixed inset-0 bg-night/70 backdrop-blur-[2px] z-2004 lg:hidden",
+  mobileOverlay: "fixed inset-0 bg-night/70 backdrop-blur-[2px] z-[2004] lg:hidden",
 };
 
 export const propertyDetailsStyles = {
