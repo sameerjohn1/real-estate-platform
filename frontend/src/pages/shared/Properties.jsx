@@ -2,10 +2,18 @@ import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { propertiesStyles as s } from "../../assets/dummyStyles";
 import Navbar from "../../components/Navbar";
-import { HiFilter, HiSearch, HiX } from "react-icons/hi";
+import {
+  HiAdjustments,
+  HiFilter,
+  HiSearch,
+  HiViewGrid,
+  HiViewList,
+  HiX,
+} from "react-icons/hi";
 import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import API_URL from "../../config";
+import PropertyCard from "../../components/commons/PropertyCard";
 
 const Properties = () => {
   const navigate = useNavigate;
@@ -298,14 +306,144 @@ const Properties = () => {
                         }
                         className={s.checkbox}
                       />
+                      {type.value}
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div className={s.filterSection}>
+                <label className={s.filterLabel}>BHK (Bedrooms)</label>
+                <div className={s.bhkGroup}>
+                  {bhkOptions.map((option) => (
+                    <button
+                      key={option}
+                      onClick={() => handleBhkSelect(option)}
+                      className={`${s.bhkButton} ${filters.bhk === option ? s.bhkButtonActive : s.bhkButtonInactive}`}
+                    >
+                      {option}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className={s.filterSection}>
+                <label className={s.filterLabel}>Furnishing</label>
+                <div className={s.checkboxGroup}>
+                  {furnishingOptions.map((option) => (
+                    <label key={option.value} className={s.checkboxLabel}>
+                      <input
+                        type="checkbox"
+                        checked={filters.furnishing?.includes(option.value)}
+                        onChange={() =>
+                          handleCheckboxChange("furnishing", option.value)
+                        }
+                        className={s.checkbox}
+                      />
+                      {option.label}
                     </label>
                   ))}
                 </div>
               </div>
             </div>
           </aside>
+
+          {/* main content */}
+          <main className={s.mainContent}>
+            <div className={s.contentHeader}>
+              <div>
+                <span className={`${s.resultCount} flex items-center gap-2 `}>
+                  Showing{" "}
+                  <strong className={s.resultCountStrong}>
+                    {loading ? "..." : properties.length}
+                  </strong>{" "}
+                  properties
+                </span>
+              </div>
+
+              <div className={s.headerControls}>
+                <div className={s.viewModeToggle}>
+                  <button
+                    onClick={() => setViewMode("grid")}
+                    className={`${s.viewModeButton} ${viewMode === "grid" ? s.viewModeActive : s.viewModeInactive}`}
+                  >
+                    <HiViewGrid size={20} />
+                  </button>
+                  <button
+                    onClick={() => setViewMode("list")}
+                    className={`${s.viewModeButton} ${viewMode === "list" ? s.viewModeActive : s.viewModeInactive}`}
+                  >
+                    <HiViewList size={20} />
+                  </button>
+                </div>
+
+                <div className={s.sortControl}>
+                  <span className={s.sortLabel}>Sort:</span>
+                  <select
+                    value={filters.sort}
+                    onChange={handleSortChange}
+                    className={s.sortSelect}
+                  >
+                    <option value="latest">Latest</option>
+                    <option value="priceLow">Price: Low to High</option>
+                    <option value="priceHigh">Price: High to Low</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            {/* property grid */}
+            {loading ? (
+              <div className={s.skeletonGrid}>
+                {[1, 2, 3, 4, 5, 6].map((i) => (
+                  <div key={i} className={s.skeletonCard}></div>
+                ))}
+              </div>
+            ) : error ? (
+              <div className={s.errorContainer}>
+                <HiX size={48} className={s.errorIcon} />
+                <h3 className={s.errorTitle}>{error}</h3>
+                <button onClick={applyFilters} className={s.errorButton}>
+                  Try Again
+                </button>
+              </div>
+            ) : properties.length === 0 ? (
+              <div className={s.emptyContainer}>
+                <div className={s.emptyIconWrapper}>
+                  <HiAdjustments size={32} className={s.emptyIcon} />
+                </div>
+                <h2 className={s.emptyTitle}>No properties found</h2>
+                <p className={s.emptyText}>Broaden your search criteria</p>
+                <button onClick={resetFilters} className={s.emptyButton}>
+                  Clear All
+                </button>
+              </div>
+            ) : (
+              <div
+                className={`${s.propertyList} ${viewMode === "grid" ? s.propertyListGrid : s.propertyListList}`}
+              >
+                {properties
+                  .filter((p) => p)
+                  .map((p) => (
+                    <PropertyCard
+                      key={p._id}
+                      property={p}
+                      isWishlisted={wishlistedIds.includes(String(p._id))}
+                      onToggleWishlist={handleToggleWishlist}
+                    />
+                  ))}
+              </div>
+            )}
+          </main>
         </div>
       </div>
+
+      {showMobileFilters && (
+        <div
+          onClick={() => setShowMobileFilters(false)}
+          className={s.mobileOverlay}
+        />
+      )}
     </div>
   );
 };
