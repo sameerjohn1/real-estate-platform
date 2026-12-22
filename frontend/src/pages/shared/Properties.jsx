@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { propertiesStyles as s } from "../../assets/dummyStyles";
 import Navbar from "../../components/Navbar";
@@ -106,6 +106,35 @@ const Properties = () => {
       console.error("Failed to toggle wishlist:", err);
     }
   };
+
+  // to fetch properties
+  const fetchProperties = async (currentFilters) => {
+    try {
+      setLoading(true);
+      const params = new URLSearchParams();
+      if (currentFilters.city) params.append("city", currentFilters.city);
+      if (currentFilters.propertyType.length > 0)
+        params.append("propertyType", currentFilters.propertyType.join(","));
+      if (currentFilters.bhk) params.append("bhk", currentFilters.bhk);
+      if (currentFilters.maxPrice)
+        params.append("maxPrice", currentFilters.maxPrice);
+      if (currentFilters.furnishing && currentFilters.furnishing.length > 0)
+        params.append("furnishing", currentFilters.furnishing.join(","));
+      if (currentFilters.sort) params.append("sort", currentFilters.sort);
+
+      const res = await axios.get(
+        `${API_URL}/api/property?${params.toString()}`,
+      );
+      setProperties(res.data.properties);
+      setError(null);
+    } catch (err) {
+      setError("Failed to load properties. Please try again later.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fetchTimer = useRef(null);
 
   return (
     <div className={s.pageContainer}>
