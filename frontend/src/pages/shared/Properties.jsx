@@ -79,6 +79,34 @@ const Properties = () => {
     }
   };
 
+  // to toggle wishlist
+  const handleToggleWishlist = async (propertyId) => {
+    try {
+      const isWishlisted = wishlistedIds.includes(propertyId);
+      if (isWishlisted) {
+        await axios.delete(`${API_URL}/api/wishlist/${propertyId}`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+        setWishlistedIds((prev) => prev.filter((id) => id !== propertyId));
+      } else {
+        await axios.post(
+          `${API_URL}/api/wishlist/${propertyId}`,
+          {},
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          },
+        );
+        setWishlistedIds((prev) => [...prev, propertyId]);
+      }
+    } catch (err) {
+      console.error("Failed to toggle wishlist:", err);
+    }
+  };
+
   return (
     <div className={s.pageContainer}>
       <Navbar />
