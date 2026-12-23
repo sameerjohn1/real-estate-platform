@@ -27,8 +27,6 @@ const PropertyDetails = () => {
   });
   const [isInWishlist, setIsInWishlist] = useState(false);
 
-  const [lightboxIndex, setLightboxIndex] = useState(null);
-
   useEffect(() => {
     const fetchDetails = async () => {
       try {
@@ -100,6 +98,57 @@ const PropertyDetails = () => {
       });
     }
   };
+
+  // to start a chat
+  const handleChatStart = async () => {
+    if (!user) {
+      return navigate("/login");
+    }
+
+    if (user.role !== "buyer") {
+      return alert("Only buyers can chat with sellers");
+    }
+
+    try {
+      const res = await axios.post(
+        `${API_URL}/api/chat/start`,
+        {
+          propertyId: id,
+          sellerId: property.seller._id,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        },
+      );
+
+      const chat = res.data;
+
+      await axios.post(
+        `${API_URL}/api/chat/send`,
+        {
+          chatId: chat._id,
+          text: `{Context: Interested in property "${property.title}"}`,
+          image: property.images[0],
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        },
+      );
+
+      navigate("/chat-message", {
+        state: { chat },
+      });
+    } catch (error) {
+      console.error("Error starting chat:", error);
+      alert("Failed to start chat. Please try again.");
+    }
+  };
+
+  const [lightboxIndex, setLightboxIndex] = useState(null);
 
   return (
     <div className={s.pageContainer}>
