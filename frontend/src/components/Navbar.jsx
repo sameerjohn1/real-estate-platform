@@ -30,7 +30,7 @@ export default function Navbar() {
   const links = user
     ? [
         {
-          label: user?.role === "buyer" ? "Browse properties" : "Home",
+          label: user?.role === "buyer" ? "Browse Properties" : "Home",
           to: user?.role === "buyer" ? "/properties" : "/",
         },
         ...(user?.role === "seller"
@@ -43,7 +43,7 @@ export default function Navbar() {
         { label: "Messages", to: "/chat-messages" },
         { label: "Contact Us", to: "/contact" },
       ]
-    : [{ label: "Browse properties", to: "/properties" }];
+    : [{ label: "Browse Properties", to: "/properties" }];
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;

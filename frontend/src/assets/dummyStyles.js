@@ -1010,14 +1010,14 @@ export const propertiesStyles = {
 };
 
 export const propertyDetailsStyles = {
-  pageContainer: "bg-[#fdfdfd] min-h-screen pb-24 pt-32 max-lg:pt-28",
-  mainContainer: "container fade-in pt-4",
-  breadcrumbs: "flex items-center flex-wrap gap-2 text-sm text-[#64748b] mb-6",
-  breadcrumbLink: "text-inherit no-underline",
-  breadcrumbCurrent: "text-text-main font-semibold break-words max-w-full",
+  pageContainer: "bg-night min-h-screen pb-24 pt-28 md:pt-32 text-stone font-sans",
+  mainContainer: "mx-auto max-w-350 px-4 sm:px-6 lg:px-10 pt-4",
+  breadcrumbs: "flex items-center flex-wrap gap-2 text-[0.72rem] tracking-[0.14em] uppercase text-stone/45 mb-6",
+  breadcrumbLink: "text-inherit no-underline hover:text-brass transition-colors",
+  breadcrumbCurrent: "text-stone/85 font-semibold break-words max-w-full",
   galleryContainer: "property-gallery-container mb-8",
   galleryGrid:
-    "property-gallery hidden md:grid gap-3 rounded-3xl overflow-hidden " +
+    "property-gallery hidden md:grid gap-3 rounded-[18px] overflow-hidden " +
     "[&:has(>div:nth-child(2):last-child)]:!grid-cols-2 " +
     "[&:has(>div:nth-child(2):last-child)>div]:!col-span-1 " +
     "[&:has(>div:nth-child(2):last-child)>div]:!row-span-2 " +
@@ -1026,13 +1026,13 @@ export const propertyDetailsStyles = {
     "[&:has(>div:nth-child(3):last-child)>.main-image]:!row-span-2 " +
     "[&:has(>div:nth-child(4):last-child)>div:nth-child(2)]:!col-span-2",
   galleryMainItem: (hasMultiple) =>
-    `gallery-item main-image relative overflow-hidden bg-[#f1f5f9] cursor-pointer ${hasMultiple ? "col-span-2 row-span-2" : "col-span-1 row-span-1"}`,
+    `gallery-item main-image relative overflow-hidden bg-night-2 cursor-pointer ${hasMultiple ? "col-span-2 row-span-2" : "col-span-1 row-span-1"}`,
   gallerySideItem:
-    "gallery-item relative overflow-hidden bg-[#f1f5f9] cursor-pointer",
+    "gallery-item relative overflow-hidden bg-night-2 cursor-pointer",
   galleryImage:
     "w-full h-full object-cover transition-transform duration-400 ease",
   galleryMoreOverlay:
-    "absolute inset-0 bg-black/50 text-white flex items-center justify-center text-2xl font-bold pointer-events-none",
+    "absolute inset-0 bg-night/70 text-stone flex items-center justify-center font-serif text-2xl font-bold pointer-events-none",
   mobileSliderContainer: "mobile-gallery-wrapper block md:hidden -mx-4 mb-6",
   mobileSliderTrack:
     "mobile-slider flex overflow-x-auto snap-x snap-mandatory scroll-smooth p-0 whitespace-nowrap [&::-webkit-scrollbar]:hidden",
@@ -1040,21 +1040,21 @@ export const propertyDetailsStyles = {
     "mobile-slide flex-[0_0_100%] snap-start relative aspect-[4/3] overflow-hidden",
   mobileSlideImage: "w-full h-full object-cover",
   mobileSlideCounter:
-    "slide-counter absolute bottom-4 right-4 bg-black/60 text-white py-1 px-3 rounded-2xl text-xs font-semibold",
+    "slide-counter absolute bottom-4 right-4 bg-night/75 text-stone border border-stone/10 py-1 px-3 rounded-2xl text-xs font-semibold",
   lightboxOverlay:
-    "fixed inset-0 bg-black/35 z-[2000] flex flex-col items-center justify-start pt-24 backdrop-blur-[10px]",
+    "fixed inset-0 bg-night/80 z-[2000] flex flex-col items-center justify-start pt-24 backdrop-blur-[10px]",
   lightboxCloseBtn:
-    "absolute top-8 right-8 bg-white border-none rounded-full w-11 h-11 cursor-pointer flex items-center justify-center shadow-[0_4px_15px_rgba(0,0,0,0.15)] z-[2001] transition-all duration-200 hover:bg-white/20 hover:scale-110",
-  lightboxCloseIcon: "text-primary",
+    "absolute top-8 right-8 bg-night-2 border border-stone/15 text-stone rounded-full w-11 h-11 cursor-pointer flex items-center justify-center shadow-[0_4px_15px_rgba(0,0,0,0.4)] z-[2001] transition-all duration-200 hover:bg-stone/10 hover:scale-110",
+  lightboxCloseIcon: "text-brass",
   lightboxContent:
-    "w-[85%] max-w-[900px] bg-white p-4 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] relative",
+    "w-[85%] max-w-[900px] bg-night-2 p-4 rounded-[18px] border border-stone/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative",
   lightboxImage: "w-full h-auto max-h-[72vh] object-contain rounded-2xl",
   lightboxPrevBtn:
-    "absolute -left-[22px] top-1/2 -translate-y-1/2 bg-white border-none text-primary w-11 h-11 flex items-center justify-center cursor-pointer rounded-full shadow-[0_4px_12px_rgba(0,0,0,0.12)] transition-all duration-200 hover:bg-white/20 hover:scale-110",
+    "absolute -left-[22px] top-1/2 -translate-y-1/2 bg-night-2 border border-stone/15 text-brass w-11 h-11 flex items-center justify-center cursor-pointer rounded-full shadow-[0_4px_12px_rgba(0,0,0,0.35)] transition-all duration-200 hover:bg-stone/10 hover:scale-110",
   lightboxNextBtn:
-    "absolute -right-[22px] top-1/2 -translate-y-1/2 bg-white border-none text-primary w-11 h-11 flex items-center justify-center cursor-pointer rounded-full shadow-[0_4px_12px_rgba(0,0,0,0.12)] transition-all duration-200 hover:bg-white/20 hover:scale-110",
+    "absolute -right-[22px] top-1/2 -translate-y-1/2 bg-night-2 border border-stone/15 text-brass w-11 h-11 flex items-center justify-center cursor-pointer rounded-full shadow-[0_4px_12px_rgba(0,0,0,0.35)] transition-all duration-200 hover:bg-stone/10 hover:scale-110",
   lightboxCounter:
-    "absolute -bottom-[45px] left-1/2 -translate-x-1/2 text-white text-base font-semibold drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]",
+    "absolute -bottom-[45px] left-1/2 -translate-x-1/2 text-stone text-base font-semibold drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]",
   detailsLayout:
     "details-layout grid grid-cols-[1fr_380px] gap-10 items-start max-[1024px]:grid-cols-1 max-[1024px]:gap-8",
   infoColumn: "info-column min-w-0",
@@ -1062,94 +1062,96 @@ export const propertyDetailsStyles = {
   titleWrapper: "min-w-0 flex-1",
   badgeWrapper: "flex gap-2 flex-wrap",
   premiumBadge:
-    "py-1.5 px-4 rounded-lg border border-primary text-primary text-xs font-bold uppercase inline-block mb-3",
+    "py-1.5 px-4 rounded-lg border border-brass/50 bg-brass/10 text-brass text-[0.68rem] font-semibold tracking-[0.14em] uppercase inline-block mb-3",
   propertyTitle:
-    "property-title text-[2.5rem] font-extrabold text-text-main mb-2 tracking-tight max-[768px]:text-[2rem] max-[480px]:text-[1.75rem] break-words whitespace-normal leading-tight",
+    "property-title font-serif text-[clamp(1.8rem,3.6vw,3rem)] font-bold text-stone mb-2 leading-[1.08] max-[768px]:text-[2rem] max-[480px]:text-[1.75rem] break-words whitespace-normal",
   propertyLocation:
-    "flex items-center gap-2 text-[#64748b] text-base break-words whitespace-normal max-w-full",
-  locationIcon: "text-primary text-lg shrink-0",
+    "flex items-center gap-2 text-stone/60 text-base break-words whitespace-normal max-w-full",
+  locationIcon: "text-brass text-lg shrink-0",
   locationText: "break-words whitespace-normal",
   actionButtons: "flex gap-2 shrink-0",
   wishlistButton: (isInWishlist) =>
-    `wishlist-action-btn w-12 h-12 rounded-full border border-[#e2e8f0] bg-white flex items-center justify-center cursor-pointer transition-all duration-300 ease-in-out shadow-[0_4px_12px_rgba(0,0,0,0.1)] hover:scale-110 hover:shadow-[0_6px_16px_rgba(0,0,0,0.12)] hover:border-[#cbd5e1] ${isInWishlist ? "text-red-500" : "text-[#64748b]"}`,
+    `wishlist-action-btn w-12 h-12 rounded-full border border-stone/10 bg-night-2 flex items-center justify-center cursor-pointer transition-all duration-300 ease-in-out shadow-[0_4px_12px_rgba(0,0,0,0.2)] hover:scale-110 hover:border-brass/50 ${isInWishlist ? "text-red-400" : "text-stone/60"}`,
   statsGrid:
     "stats-grid grid grid-cols-[repeat(auto-fit,minmax(100px,1fr))] gap-3 mb-10 max-[768px]:grid-cols-2 max-[480px]:gap-2",
   statCard:
-    "py-4 px-2 bg-[#f8fafc] rounded-2xl border border-[#f1f5f9] text-center min-w-0",
-  statIcon: "text-primary mb-1.5 mx-auto",
+    "py-4 px-2 bg-night-2/80 rounded-[18px] border border-stone/10 text-center min-w-0",
+  statIcon: "text-brass mb-1.5 mx-auto",
   statValue:
-    "font-extrabold text-[0.9rem] text-text-main capitalize break-words whitespace-normal leading-snug",
-  statLabel: "text-[0.6rem] text-[#94a3b8] uppercase font-bold tracking-widest",
+    "font-serif font-bold text-[0.95rem] text-stone capitalize break-words whitespace-normal leading-snug",
+  statLabel: "text-[0.6rem] text-stone/45 uppercase font-semibold tracking-widest",
   descriptionSection: "mb-10 min-w-0",
-  sectionTitle: "text-xl font-bold mb-4",
+  sectionTitle: "font-serif text-2xl font-bold text-stone mb-4",
   descriptionText:
-    "text-[#475569] text-base leading-relaxed break-words whitespace-pre-wrap",
+    "text-stone/70 text-base leading-[1.6] break-words whitespace-pre-wrap",
   amenitiesSection: "mb-10 min-w-0",
   amenitiesGrid:
     "amenities-grid grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-4",
   amenityItem:
-    "flex items-start gap-3 text-[#334155] font-medium text-[0.9375rem] min-w-0",
-  amenityIcon: "text-primary shrink-0 mt-0.5",
+    "flex items-start gap-3 text-stone/80 font-medium text-[0.9375rem] min-w-0",
+  amenityIcon: "text-brass shrink-0 mt-0.5",
   amenityText: "break-words whitespace-normal",
   sidebarColumn: "sidebar-column min-w-0",
   priceCard:
-    "text-white p-6 rounded-[1.5rem] mb-6 shadow-[0_10px_25px_rgba(13,148,136,0.2)]",
-  priceCardLabel: "text-[0.875rem] opacity-80 font-semibold uppercase mb-2",
+    "bg-brass text-night p-6 rounded-[18px] mb-6 shadow-[0_10px_30px_rgba(200,146,59,0.18)]",
+  priceCardLabel: "text-[0.68rem] tracking-[0.16em] opacity-80 font-semibold uppercase mb-2",
   priceCardValue:
-    "text-[2.25rem] font-extrabold my-1 break-words whitespace-normal leading-tight",
+    "font-serif text-[2.25rem] font-bold my-1 break-words whitespace-normal leading-tight",
   priceCardPeriod: "text-base font-normal opacity-80",
-  rentDetails: "mt-4 border-t border-white/20 pt-4 flex flex-col gap-2",
+  rentDetails: "mt-4 border-t border-night/20 pt-4 flex flex-col gap-2",
   rentDetailRow: "flex justify-between text-[0.9rem] gap-4",
   rentDetailLabel: "opacity-80 min-w-0 break-words",
   rentDetailValue: "font-bold text-right break-words whitespace-normal",
   priceCardAvailability:
     "text-[0.8125rem] opacity-90 break-words whitespace-normal",
   sellerCard:
-    "bg-white p-6 rounded-[1.5rem] border border-[#f1f5f9] shadow-[0_4px_20px_rgba(0,0,0,0.03)] min-w-0",
+    "bg-night-2/90 backdrop-blur-sm p-6 rounded-[18px] border border-stone/10 shadow-[0_10px_30px_rgba(0,0,0,0.18)] min-w-0",
   sellerInfo: "flex items-center gap-4 mb-6 min-w-0",
   sellerAvatar:
-    "w-[50px] h-[50px] rounded-full overflow-hidden bg-[#f1f5f9] shrink-0",
+    "w-[50px] h-[50px] rounded-full overflow-hidden bg-stone/10 border border-stone/15 shrink-0",
   sellerAvatarImage: "w-full h-full object-cover",
   sellerDetails: "min-w-0",
   sellerNameLink: "no-underline",
   sellerName:
-    "text-base font-extrabold m-0 text-text-main transition-colors duration-200 hover:text-primary break-words whitespace-normal leading-snug",
+    "text-base font-bold m-0 text-stone transition-colors duration-200 hover:text-brass break-words whitespace-normal leading-snug",
   sellerVerifiedBadge:
-    "flex items-center gap-1 text-[0.75rem] text-primary font-bold mt-2",
+    "flex items-center gap-1 text-[0.75rem] text-sage font-semibold mt-2",
   verifiedIcon: "shrink-0",
   chatButtonWrapper: "flex gap-3 mb-6",
   chatButton:
-    "btn btn-outline flex-1 p-2.5 text-[0.875rem] flex items-center justify-center gap-2",
-  inquiryFormTitle: "text-[0.9375rem] font-bold mb-4",
+    "flex-1 p-2.5 rounded-xl border border-stone/20 bg-night/60 text-stone/85 hover:border-brass/50 hover:text-brass transition-colors text-[0.72rem] font-semibold tracking-[0.14em] uppercase flex items-center justify-center gap-2",
+  inquiryFormTitle: "font-serif text-[1.1rem] font-bold text-stone mb-4",
   inquiryTextarea:
-    "w-full h-[100px] p-3 rounded-xl border border-[#e2e8f0] mb-4 outline-none resize-none text-[0.875rem] break-words whitespace-pre-wrap",
-  inquirySubmitButton: "btn btn-primary w-full p-3.5 rounded-xl font-bold",
-  inquirySuccessMessage: "text-green-600 text-xs mt-2 text-center",
-  inquiryDisabledMessage: "text-center p-4 bg-[#f8fafc] rounded-xl",
+    "w-full h-[100px] p-3 rounded-xl border border-stone/10 bg-night/60 text-stone placeholder:text-stone/30 mb-4 outline-none resize-none text-[0.875rem] focus:border-brass/50 focus:ring-1 focus:ring-brass/30 transition-colors break-words whitespace-pre-wrap",
+  inquirySubmitButton:
+    "inline-flex items-center justify-center w-full p-3.5 rounded-xl bg-brass text-night font-semibold text-[0.72rem] tracking-[0.14em] uppercase hover:bg-[#d9a24a] transition-colors",
+  inquirySuccessMessage: "text-sage text-xs mt-2 text-center",
+  inquiryDisabledMessage: "text-center p-4 bg-night/60 border border-stone/10 rounded-xl",
   inquiryDisabledText:
-    "text-[0.875rem] text-[#64748b] break-words whitespace-normal",
-  inquiryLoginButton: "btn btn-primary mt-2 w-full block",
+    "text-[0.875rem] text-stone/60 break-words whitespace-normal",
+  inquiryLoginButton:
+    "inline-flex items-center justify-center mt-2 w-full py-3.5 px-5 rounded-xl bg-brass text-night font-semibold text-[0.72rem] tracking-[0.14em] uppercase hover:bg-[#d9a24a] transition-colors",
   additionalDetails:
-    "additional-details bg-white p-8 rounded-[1.5rem] border border-[#f1f5f9] mt-12 min-w-0",
-  detailsTitle: "text-xl font-bold mb-6 border-b border-[#f1f5f9] pb-3",
+    "additional-details bg-night-2/80 backdrop-blur-sm p-8 rounded-[18px] border border-stone/10 mt-12 min-w-0",
+  detailsTitle: "font-serif text-2xl font-bold text-stone mb-6 border-b border-stone/10 pb-3",
   detailsGrid:
     "details-grid-row grid grid-cols-2 gap-8 max-sm:grid-cols-1 max-sm:gap-0",
   detailRow:
-    "flex justify-between gap-4 py-2 border-b border-dashed border-[#f1f5f9] min-w-0",
+    "flex justify-between gap-4 py-2 border-b border-dashed border-stone/10 min-w-0",
   detailLabel:
-    "text-[#64748b] text-[0.875rem] min-w-0 break-words whitespace-normal",
+    "text-stone/50 text-[0.875rem] min-w-0 break-words whitespace-normal",
   detailValue:
-    "text-text-main font-semibold capitalize text-right max-w-[60%] break-words whitespace-normal",
+    "text-stone font-semibold capitalize text-right max-w-[60%] break-words whitespace-normal",
   similarSection: "mt-16",
   similarHeader: "flex justify-between items-end mb-8 flex-wrap gap-4",
-  similarTitle: "text-[1.75rem] font-extrabold mb-1",
-  similarSubtitle: "text-[#64748b] text-[0.9375rem]",
+  similarTitle: "font-serif text-[clamp(1.8rem,3.6vw,3rem)] font-bold text-stone mb-1 leading-[1.08]",
+  similarSubtitle: "text-stone/55 text-[0.9375rem]",
   similarAllLink:
-    "btn btn-outline flex items-center gap-2 py-2.5 px-5 text-[0.875rem]",
+    "inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-xl border border-stone/20 text-stone/80 hover:border-brass/50 hover:text-brass transition-colors text-[0.72rem] font-semibold tracking-[0.14em] uppercase",
   similarGrid:
     "similar-grid grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-6",
   similarEmptyState:
-    "col-span-full p-12 bg-[#f8fafc] rounded-[1.5rem] text-center border border-dashed border-[#e2e8f0] text-[#64748b] break-words whitespace-normal",
+    "col-span-full p-12 bg-night-2/50 rounded-[18px] text-center border border-dashed border-stone/15 text-stone/55 break-words whitespace-normal",
 };
 
 export const sellerProfileStyles = {
