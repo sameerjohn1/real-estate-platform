@@ -1,10 +1,23 @@
 import { useEffect, useState } from "react";
 import { propertyDetailsStyles as s } from "../../assets/dummyStyles";
 import Navbar from "../../components/Navbar";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import axios from "axios";
 import API_URL from "../../config";
+import {
+  HiCalendar,
+  HiChevronLeft,
+  HiChevronRight,
+  HiCollection,
+  HiHeart,
+  HiLocationMarker,
+  HiOutlineHeart,
+  HiOutlineHome,
+  HiOutlineUserGroup,
+  HiOutlineViewGrid,
+  HiX,
+} from "react-icons/hi";
 
 const PropertyDetails = () => {
   const { id } = useParams();
@@ -26,6 +39,7 @@ const PropertyDetails = () => {
     error: null,
   });
   const [isInWishlist, setIsInWishlist] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
 
   useEffect(() => {
     const fetchDetails = async () => {
@@ -63,9 +77,11 @@ const PropertyDetails = () => {
         });
         setIsInWishlist(false);
       } else {
-        await axios.post(`${API_URL}/api/wishlist/${id}`, {
-          headers: { Authorization: `Bearer` },
-        });
+        await axios.post(
+          `${API_URL}/api/wishlist/${id}`,
+          {},
+          { headers: { Authorization: `Bearer ${token}` } },
+        );
         setIsInWishlist(true);
       }
     } catch (err) {
@@ -148,11 +164,224 @@ const PropertyDetails = () => {
     }
   };
 
-  const [lightboxIndex, setLightboxIndex] = useState(null);
+  if (loading)
+    return (
+      <div className={s.pageContainer}>
+        <Navbar />
+        <div className="mx-auto flex min-h-screen max-w-350 items-center justify-center px-4">
+          <div className="h-11 w-11 animate-spin rounded-full border-4 border-stone/15 border-t-brass"></div>
+        </div>
+      </div>
+    );
+
+  if (error || !property) {
+    return (
+      <div className={s.pageContainer}>
+        <Navbar />
+        <div className="mx-auto max-w-350 px-4 py-32 text-center text-stone/70">
+          {error || "Property not found"}
+        </div>
+      </div>
+    );
+  }
+
+  const images = property.images || [];
+  const formattedPrice = new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "PKR",
+    maximumFractionDigits: 0,
+  }).format(property.price);
+
+  const openLightbox = (index) => setLightboxIndex(index);
+  const closeLightbox = () => setLightboxIndex(null);
+  const nextImage = () =>
+    setLightboxIndex((prev) => (prev + 1) % images.length);
+  const prevImage = () =>
+    setLightboxIndex((prev) => (prev - 1 + images.length) % images.length);
 
   return (
     <div className={s.pageContainer}>
       <Navbar />
+
+      <main className={s.mainContainer}>
+        <nav className={s.breadcrumbs}>
+          <Link to={"/"} className={s.breadcrumbLink}>
+            Home
+          </Link>
+          <HiChevronRight />
+          <Link to={"/properties"} className={s.breadcrumbLink}>
+            Listings
+          </Link>
+          <HiChevronRight />
+          <span className={s.breadcrumbCurrent}>{property.title}</span>
+        </nav>
+
+        <div className={s.galleryContainer}>
+          <div
+            className={s.galleryGrid}
+            style={{
+              gridTemplateColumns: images.length > 1 ? "repeat(4, 1fr)" : "1fr",
+              gridTemplateRows:
+                images.length > 1 ? "repeat(2, 180px)" : "400px",
+            }}
+          >
+            <div
+              className={s.galleryMainItem(images.length > 1)}
+              onClick={() => openLightbox(0)}
+            >
+              {images[0] && (
+                <img
+                  src={images[0]}
+                  alt="property image"
+                  className={s.galleryImage}
+                />
+              )}
+            </div>
+
+            {property.images.slice(1, 5).map((img, idx) => (
+              <div
+                key={idx}
+                className={s.gallerySideItem}
+                onClick={() => openLightbox(idx + 1)}
+              >
+                <img src={img} alt="image" className={s.galleryImage} />
+                {idx === 3 && property.images.length > 5 && (
+                  <div className={s.galleryMoreOverlay}>
+                    +{property.images.length - 5}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className={s.mobileSliderContainer}>
+            <div className={s.mobileSliderTrack}>
+              {property.images.map((img, idx) => (
+                <div
+                  key={idx}
+                  className={s.mobileSlide}
+                  onClick={() => openLightbox(idx)}
+                >
+                  <img src={img} alt="images" className={s.mobileSlideImage} />
+                  <div className={s.mobileSlideCounter}>
+                    {idx + 1} / {property.images.length}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* lightbox model */}
+        {lightboxIndex !== null && (
+          <div className={s.lightboxOverlay} onClick={closeLightbox}>
+            <button onClick={closeLightbox} className={s.lightboxCloseBtn}>
+              <HiX size={24} className={s.lightboxCloseIcon} />
+            </button>
+
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className={s.lightboxContent}
+            >
+              <img
+                src={property.images[lightboxIndex]}
+                alt="images"
+                className={s.lightboxImage}
+              />
+
+              {property.images.length > 1 && (
+                <>
+                  <button onClick={prevImage} className={s.lightboxPrevBtn}>
+                    <HiChevronLeft size={30} />
+                  </button>
+                  <button onClick={nextImage} className={s.lightboxNextBtn}>
+                    <HiChevronRight size={30} />
+                  </button>
+                </>
+              )}
+
+              <div className={s.lightboxCounter}>
+                {lightboxIndex + 1}/{property.images.length}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* main content */}
+        <div className={s.detailsLayout}>
+          <div className={s.infoColumn}>
+            <div className={s.infoHeader}>
+              <div className={s.titleWrapper}>
+                <div className={s.badgeWrapper}>
+                  <span className={s.premiumBadge}>Premium Listing</span>
+                </div>
+                <h1 className={s.propertyTitle}>{property.title}</h1>
+                <p className={s.propertyLocation}>
+                  <HiLocationMarker className={s.locationIcon} />
+                  <span className={s.locationText}>
+                    {property.area}, {property.city}, Pakistan
+                  </span>
+                </p>
+              </div>
+
+              <div className={s.actionButtons}>
+                {(!user || user.role === "buyer") && (
+                  <button
+                    onClick={handleWishlistToggle}
+                    className={s.wishlistButton(isInWishlist)}
+                  >
+                    {isInWishlist ? (
+                      <HiHeart size={26} fill="#ef4444" />
+                    ) : (
+                      <HiOutlineHeart size={26} />
+                    )}
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* quick stats */}
+            <div className={s.statsGrid}>
+              {[
+                {
+                  label: "Bedrooms",
+                  value: property.bhk || 0,
+                  icon: HiOutlineHome,
+                },
+                {
+                  label: "Bathrooms",
+                  value:
+                    property.bathrooms ||
+                    Math.max(1, (parseInt(property.bhk) || 1) - 1),
+                  icon: HiOutlineUserGroup,
+                },
+                {
+                  label: "Furnishing",
+                  value: property.furnishing || "N/A",
+                  icon: HiCollection,
+                },
+                {
+                  label: "Living Area",
+                  value: `${property.areaSize} sqft`,
+                  icon: HiOutlineViewGrid,
+                },
+                {
+                  label: "Type",
+                  value: property.propertyType,
+                  icon: HiCalendar,
+                },
+              ].map((stat, i) => (
+                <div key={i} className={s.statCard}>
+                  {stat.icon && <stat.icon size={18} className={s.statIcon} />}
+                  <div className={s.statValue}>{stat.value}</div>
+
+                  <div className={s.statLabel}>{stat.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </main>
     </div>
   );
 };
