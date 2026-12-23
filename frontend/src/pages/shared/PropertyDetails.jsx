@@ -75,6 +75,32 @@ const PropertyDetails = () => {
     }
   };
 
+  // to handle inquiry submit
+  const handleInquirySubmit = async (e) => {
+    e.preventDefault();
+    if (!user) return navigate("/login");
+    if (user.role !== "buyer") return alert("Only buyers can send inquiries");
+    setInquiryStatus({ ...inquiryStatus, loading: true });
+    try {
+      await axios.post(
+        `${API_URL}/api/inquiry`,
+        {
+          propertyId: id,
+          message: inquiry.message,
+        },
+        { headers: { Authorization: `Bearer ${token}` } },
+      );
+      setInquiryStatus({ loading: false, success: true, error: null });
+      setInquiry({ ...inquiry, message: "" });
+    } catch (err) {
+      setInquiryStatus({
+        loading: false,
+        success: false,
+        error: "Failed to send inquiry",
+      });
+    }
+  };
+
   return (
     <div className={s.pageContainer}>
       <Navbar />
