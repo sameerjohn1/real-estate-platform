@@ -55,6 +55,26 @@ const PropertyDetails = () => {
     fetchDetails();
   }, [id, user, token]);
 
+  // to handle wishlist toggle
+  const handleWishlistToggle = async () => {
+    if (!user) return navigate("/login");
+    try {
+      if (isInWishlist) {
+        await axios.delete(`${API_URL}/api/wishlist/${id}`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        setIsInWishlist(false);
+      } else {
+        await axios.post(`${API_URL}/api/wishlist/${id}`, {
+          headers: { Authorization: `Bearer` },
+        });
+        setIsInWishlist(true);
+      }
+    } catch (err) {
+      alert("Failed to update wishlist.");
+    }
+  };
+
   return (
     <div className={s.pageContainer}>
       <Navbar />
