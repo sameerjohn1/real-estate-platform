@@ -325,24 +325,22 @@ export const getPropertyDetails = async (req, res) => {
       property.views += 1;
       property.viewedBy.push(visitorId);
       await property.save();
-
-      const similarProperties = await Property.find({
-        _id: { $ne: property._id },
-        city: property.city,
-        propertyType: property.propertyType,
-        status: property.status,
-      })
-        .limit(4)
-        .select(
-          "title price images city area propertyType bhk areaSize status",
-        );
-
-      res.json({
-        success: true,
-        property,
-        similarProperties,
-      });
     }
+
+    const similarProperties = await Property.find({
+      _id: { $ne: property._id },
+      city: property.city,
+      propertyType: property.propertyType,
+      status: property.status,
+    })
+      .limit(4)
+      .select("title price images city area propertyType bhk areaSize status");
+
+    res.json({
+      success: true,
+      property,
+      similarProperties,
+    });
   } catch (error) {
     res.status(500).json({
       success: false,
