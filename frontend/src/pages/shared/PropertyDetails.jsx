@@ -6,6 +6,7 @@ import { useAuth } from "../../context/AuthContext";
 import axios from "axios";
 import API_URL from "../../config";
 import {
+  HiBadgeCheck,
   HiCalendar,
   HiChevronLeft,
   HiChevronRight,
@@ -378,6 +379,29 @@ const PropertyDetails = () => {
                   <div className={s.statLabel}>{stat.label}</div>
                 </div>
               ))}
+            </div>
+
+            <div className={s.descriptionSection}>
+              <h3 className={s.sectionTitle}>Description</h3>
+              <p className={s.descriptionText}>
+                {property.description ||
+                  "No description available for this property."}
+              </p>
+            </div>
+
+            <div className={s.amenitiesSection}>
+              <h3 className={s.sectionTitle}>Amenities</h3>
+              <div className={s.amenitiesGrid}>
+                {(property.amenities?.length
+                  ? property.amenities
+                  : ["Parking", "Security", "Water Supply", "Power Backup"]
+                ).map((amn, i) => (
+                  <div key={i} className={s.amenityItem}>
+                    <HiBadgeCheck size={18} className={s.amenityIcon} />
+                    <span className={s.amenityText}>{amn}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
