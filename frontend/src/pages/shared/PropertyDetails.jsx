@@ -20,6 +20,7 @@ import {
   HiOutlineViewGrid,
   HiX,
 } from "react-icons/hi";
+import PropertyCard from "../../components/commons/PropertyCard";
 
 const PropertyDetails = () => {
   const { id } = useParams();
@@ -536,22 +537,42 @@ const PropertyDetails = () => {
                 value: new Date(property.createdAt).toLocaleDateString(),
               },
               { label: "Property Type", value: property.propertyType },
-              {
-                label: "Status",
-                value: isRental
-                  ? "For Rent"
-                  : property.status === "sold"
-                    ? "Sold"
-                    : "For Sale",
-              },
+              { label: "Status", value: `For ${property.status}` },
             ].map((detail, i) => (
               <div key={i} className={s.detailRow}>
-                <span className={s.detailLabel}>{detail.label}</span>
+                <span className={s.detailValue}>{detail.label}</span>
                 <span className={s.detailValue}>{detail.value}</span>
               </div>
             ))}
           </div>
         </div>
+
+        <section className={s.similarSection}>
+          <div className={s.similarHeader}>
+            <div>
+              <h2 className={s.similarTitle}>Similar Properties</h2>
+              <p className={s.similarSubtitle}>
+                Listing you might like in {property.city}.
+              </p>
+            </div>
+
+            <Link to={"/properties"} className={s.similarAllLink}>
+              All Listings <HiChevronRight />
+            </Link>
+          </div>
+
+          <div className={s.similarGrid}>
+            {similarProperties.length > 0 ? (
+              similarProperties
+                .slice(0, 3)
+                .map((p) => <PropertyCard key={p._id} property={p} />)
+            ) : (
+              <div className={s.similarEmptyState}>
+                No similar properties found in this location.
+              </div>
+            )}
+          </div>
+        </section>
       </main>
     </div>
   );
