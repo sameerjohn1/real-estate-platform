@@ -522,6 +522,36 @@ const PropertyDetails = () => {
             </div>
           </div>
         </div>
+
+        <div className={s.additionalDetails}>
+          <h3 className={s.detailsTitle}>Property Details</h3>
+          <div className={s.detailsGrid}>
+            {[
+              {
+                label: "Property ID",
+                value: property._id.slice(-8).toUpperCase(),
+              },
+              {
+                label: "Added On",
+                value: new Date(property.createdAt).toLocaleDateString(),
+              },
+              { label: "Property Type", value: property.propertyType },
+              {
+                label: "Status",
+                value: isRental
+                  ? "For Rent"
+                  : property.status === "sold"
+                    ? "Sold"
+                    : "For Sale",
+              },
+            ].map((detail, i) => (
+              <div key={i} className={s.detailRow}>
+                <span className={s.detailLabel}>{detail.label}</span>
+                <span className={s.detailValue}>{detail.value}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </main>
     </div>
   );
