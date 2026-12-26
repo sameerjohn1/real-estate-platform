@@ -6,7 +6,9 @@ import { useAuth } from "../../context/AuthContext";
 import axios from "axios";
 import API_URL from "../../config";
 import {
+  HiBadgeCheck,
   HiCalendar,
+  HiChatAlt,
   HiChevronLeft,
   HiChevronRight,
   HiCollection,
@@ -18,6 +20,7 @@ import {
   HiOutlineViewGrid,
   HiX,
 } from "react-icons/hi";
+import PropertyCard from "../../components/commons/PropertyCard";
 
 const PropertyDetails = () => {
   const { id } = useParams();
@@ -191,6 +194,9 @@ const PropertyDetails = () => {
     currency: "PKR",
     maximumFractionDigits: 0,
   }).format(property.price);
+  const isRental =
+    typeof property.status === "string" &&
+    property.status.toLowerCase() === "rent";
 
   const openLightbox = (index) => setLightboxIndex(index);
   const closeLightbox = () => setLightboxIndex(null);
@@ -379,8 +385,194 @@ const PropertyDetails = () => {
                 </div>
               ))}
             </div>
+
+            <div className={s.descriptionSection}>
+              <h3 className={s.sectionTitle}>Description</h3>
+              <p className={s.descriptionText}>
+                {property.description ||
+                  "No description available for this property."}
+              </p>
+            </div>
+
+            <div className={s.amenitiesSection}>
+              <h3 className={s.sectionTitle}>Amenities</h3>
+              <div className={s.amenitiesGrid}>
+                {(property.amenities?.length
+                  ? property.amenities
+                  : ["Parking", "Security", "Water Supply", "Power Backup"]
+                ).map((amn, i) => (
+                  <div key={i} className={s.amenityItem}>
+                    <HiBadgeCheck size={18} className={s.amenityIcon} />
+                    <span className={s.amenityText}>{amn}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className={s.sidebarColumn}>
+            <div className={s.priceCard}>
+              <div className={s.priceCardLabel}>
+                {isRental ? "Rental Details" : "Listing Price"}
+              </div>
+
+              <div className={s.priceCardValue}>
+                {isRental
+                  ? Number(property.price).toLocaleString("en-PK")
+                  : formattedPrice}
+                {isRental && <span className={s.priceCardPeriod}> /month</span>}
+              </div>
+
+              {isRental && (
+                <div className={s.rentDetails}>
+                  <div className={s.rentDetailRow}>
+                    <span className={s.rentDetailLabel}>Security Deposit</span>
+                    <span className={s.rentDetailValue}>
+                      {Number(property.securityDeposit || 0).toLocaleString(
+                        "en-PK",
+                      )}
+                    </span>
+                  </div>
+                  <div className={s.rentDetailRow}>
+                    <span className={s.rentDetailLabel}>Maintenance</span>
+                    <span className={s.rentDetailValue}>
+                      {Number(property.maintenance || 0).toLocaleString(
+                        "en-PK",
+                      )}
+                      /mo
+                    </span>
+                  </div>
+                </div>
+              )}
+              <div className={s.priceCardAvailability}>
+                Available for {isRental ? "Rent" : "Sale"}
+              </div>
+            </div>
+
+            {/* seller & contact */}
+            <div className={s.sellerCard}>
+              <div className={s.sellerInfo}>
+                <div className={s.sellerAvatar}>
+                  <img
+                    src={
+                      property.seller?.profilePic ||
+                      `https://ui-avatars.com/api/?name=${property.seller?.name || "Seller"}&background=0d6e59&color=fff`
+                    }
+                    alt="Agent"
+                    className={s.sellerAvatarImage}
+                  />
+                </div>
+                <div className={s.sellerDetails}>
+                  <div className={s.sellerNameLink}>
+                    <h4 className={s.sellerName}>
+                      {property.seller?.name || "Seller"}
+                    </h4>
+                  </div>
+                  <div className={s.sellerVerifiedBadge}>
+                    <HiBadgeCheck className={s.verifiedIcon} /> Verified Seller
+                  </div>
+                </div>
+              </div>
+
+              <div className={s.chatButtonWrapper}>
+                <button className={s.chatButton} onClick={handleChatStart}>
+                  <HiChatAlt /> Chat
+                </button>
+              </div>
+
+              {/* Inquiry Form */}
+              <h4 className={s.inquiryFormTitle}>Inquire</h4>
+              <form onSubmit={handleInquirySubmit}>
+                {user?.role === "buyer" ? (
+                  <>
+                    <textarea
+                      placeholder="Your Message..."
+                      value={inquiry.message}
+                      onChange={(e) =>
+                        setInquiry({ ...inquiry, message: e.target.value })
+                      }
+                      className={s.inquiryTextarea}
+                      required
+                    />
+                    <button
+                      type="submit"
+                      className={s.inquirySubmitButton}
+                      disabled={inquiryStatus.loading}
+                    >
+                      {inquiryStatus.loading ? "Sending..." : "Send Inquiry"}
+                    </button>
+                    {inquiryStatus.success && (
+                      <p className={s.inquirySuccessMessage}>Inquiry sent!</p>
+                    )}
+                  </>
+                ) : (
+                  <div className={s.inquiryDisabledMessage}>
+                    <p className={s.inquiryDisabledText}>
+                      {user
+                        ? "Only buyers can send inquiries."
+                        : "Please login as a buyer to send inquiries."}
+                    </p>
+                    {!user && (
+                      <Link to="/login" className={s.inquiryLoginButton}>
+                        Login
+                      </Link>
+                    )}
+                  </div>
+                )}
+              </form>
+            </div>
           </div>
         </div>
+
+        <div className={s.additionalDetails}>
+          <h3 className={s.detailsTitle}>Property Details</h3>
+          <div className={s.detailsGrid}>
+            {[
+              {
+                label: "Property ID",
+                value: property._id.slice(-8).toUpperCase(),
+              },
+              {
+                label: "Added On",
+                value: new Date(property.createdAt).toLocaleDateString(),
+              },
+              { label: "Property Type", value: property.propertyType },
+              { label: "Status", value: `For ${property.status}` },
+            ].map((detail, i) => (
+              <div key={i} className={s.detailRow}>
+                <span className={s.detailValue}>{detail.label}</span>
+                <span className={s.detailValue}>{detail.value}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <section className={s.similarSection}>
+          <div className={s.similarHeader}>
+            <div>
+              <h2 className={s.similarTitle}>Similar Properties</h2>
+              <p className={s.similarSubtitle}>
+                Listing you might like in {property.city}.
+              </p>
+            </div>
+
+            <Link to={"/properties"} className={s.similarAllLink}>
+              All Listings <HiChevronRight />
+            </Link>
+          </div>
+
+          <div className={s.similarGrid}>
+            {similarProperties.length > 0 ? (
+              similarProperties
+                .slice(0, 3)
+                .map((p) => <PropertyCard key={p._id} property={p} />)
+            ) : (
+              <div className={s.similarEmptyState}>
+                No similar properties found in this location.
+              </div>
+            )}
+          </div>
+        </section>
       </main>
     </div>
   );
