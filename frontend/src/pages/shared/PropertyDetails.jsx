@@ -192,6 +192,9 @@ const PropertyDetails = () => {
     currency: "PKR",
     maximumFractionDigits: 0,
   }).format(property.price);
+  const isRental =
+    typeof property.status === "string" &&
+    property.status.toLowerCase() === "rent";
 
   const openLightbox = (index) => setLightboxIndex(index);
   const closeLightbox = () => setLightboxIndex(null);
@@ -402,6 +405,43 @@ const PropertyDetails = () => {
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+
+          <div className={s.sidebarColumn}>
+            <div className={s.priceCard}>
+              <div className={s.priceCardLabel}>
+                {isRental ? "Rental Details" : "Listing Price"}
+              </div>
+
+              <div className={s.priceCardValue}>
+                {isRental
+                  ? Number(property.price).toLocaleString("en-PK")
+                  : formattedPrice}
+                {isRental && <span className={s.priceCardPeriod}> /month</span>}
+              </div>
+
+              {isRental && (
+                <div className={s.rentDetails}>
+                  <div className={s.rentDetailRow}>
+                    <span className={s.rentDetailLabel}>Security Deposit</span>
+                    <span className={s.rentDetailValue}>
+                      {Number(property.securityDeposit || 0).toLocaleString(
+                        "en-PK",
+                      )}
+                    </span>
+                  </div>
+                  <div className={s.rentDetailRow}>
+                    <span className={s.rentDetailLabel}>Maintenance</span>
+                    <span className={s.rentDetailValue}>
+                      {Number(property.maintenance || 0).toLocaleString(
+                        "en-PK",
+                      )}
+                      /mo
+                    </span>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
