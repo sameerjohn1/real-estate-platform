@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { registerStyles as s } from "../../assets/dummyStyles";
 import { useAuth } from "../../context/AuthContext";
 import Navbar from "../../components/Navbar";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { HiEye, HiEyeOff } from "react-icons/hi";
 
 const Register = () => {
   const [formData, setFormData] = useState({
@@ -55,6 +56,109 @@ const Register = () => {
           <h2 className={s.heading}>Create Account</h2>
           <p className={s.subheading}>
             Join our community to find or list properties
+          </p>
+
+          {error && <div className={s.errorMessage}>{error}</div>}
+
+          {success && <div className={s.successMessage}>{success}</div>}
+
+          <form onSubmit={handleSubmit} className={s.form}>
+            <div>
+              <label className={s.label}>Full Name</label>
+              <input
+                type="text"
+                name="name"
+                placeholder="John Doe"
+                value={formData.name}
+                onChange={handleChange}
+                required
+                className={s.input}
+              />
+            </div>
+
+            <div>
+              <label className={s.label}>Email Address</label>
+              <input
+                type="email"
+                name="email"
+                placeholder="name@company.com"
+                value={formData.email}
+                onChange={handleChange}
+                required
+                className={s.input}
+              />
+            </div>
+
+            <div>
+              <label className={s.label}>Password</label>
+              <div className={s.passwordWrapper}>
+                <input
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  placeholder="*****"
+                  value={formData.password}
+                  onChange={handleChange}
+                  required
+                  className={s.passwordInput}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className={s.passwordToggle}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? <HiEyeOff size={20} /> : <HiEye size={20} />}
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label className={s.label}>Select Role</label>
+              <div className={s.roleContainer}>
+                <label
+                  className={`${s.roleLabelBase} ${formData.role === "buyer" ? s.roleLabelActive : s.roleLabelInactive}`}
+                >
+                  <input
+                    type="radio"
+                    name="role"
+                    value={"buyer"}
+                    checked={formData.role === "buyer"}
+                    onChange={handleChange}
+                    className={s.hiddenRadio}
+                  />
+                  Buyer
+                </label>
+
+                <label
+                  className={`${s.roleLabelBase} ${formData.role === "seller" ? s.roleLabelActive : s.roleLabelInactive}`}
+                >
+                  <input
+                    type="radio"
+                    name="role"
+                    value={"seller"}
+                    checked={formData.role === "seller"}
+                    onChange={handleChange}
+                    className={s.hiddenRadio}
+                  />
+                  Seller
+                </label>
+              </div>
+            </div>
+
+            <button
+              className={s.submitButton}
+              type="submit"
+              disabled={isLoading}
+            >
+              {isLoading ? "Creating Account..." : "Create Account"}
+            </button>
+          </form>
+
+          <p className={s.footerText}>
+            Already have an account{" "}
+            <Link to={"/login"} className={s.loginLink}>
+              Sign in here
+            </Link>
           </p>
         </div>
       </div>

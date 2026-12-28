@@ -912,7 +912,8 @@ export const landingPageStyles = {
 
 export const propertiesStyles = {
   // Page container
-  pageContainer: "bg-night min-h-screen pb-24 pt-28 md:pt-32 text-stone font-sans",
+  pageContainer:
+    "bg-night min-h-screen pb-24 pt-28 md:pt-32 text-stone font-sans",
   container: "mx-auto max-w-350 px-4 sm:px-6 lg:px-10",
 
   // Mobile filter button
@@ -929,7 +930,8 @@ export const propertiesStyles = {
     "scrollbar-hide bg-night-2/90 backdrop-blur-sm rounded-2xl p-6 sm:p-7 border border-stone/10 shadow-[0_10px_30px_rgba(0,0,0,0.18)] max-h-[calc(100vh-120px)] overflow-y-auto sticky top-24 z-30 max-[1024px]:fixed max-[1024px]:inset-y-0 max-[1024px]:left-0 max-[1024px]:max-h-none max-[1024px]:w-[min(340px,92vw)] max-[1024px]:rounded-none max-[1024px]:border-r max-[1024px]:border-stone/10 max-[1024px]:transition-transform max-[1024px]:duration-300 max-[1024px]:ease-out max-[1024px]:z-[2005]",
   sidebarVisible: "max-[1024px]:translate-x-0",
   sidebarHidden: "max-[1024px]:-translate-x-full",
-  sidebarHeader: "flex justify-between items-center mb-7 pb-5 border-b border-stone/10",
+  sidebarHeader:
+    "flex justify-between items-center mb-7 pb-5 border-b border-stone/10",
   sidebarTitleWrapper: "flex items-center gap-2.5",
   sidebarTitleIcon: "text-brass",
   sidebarTitle: "font-serif text-2xl leading-none text-stone m-0",
@@ -942,7 +944,8 @@ export const propertiesStyles = {
 
   // Filter sections
   filterSection: "mb-7 last:mb-0",
-  filterLabel: "block font-semibold mb-3 text-[0.68rem] tracking-[0.18em] uppercase text-stone/55",
+  filterLabel:
+    "block font-semibold mb-3 text-[0.68rem] tracking-[0.18em] uppercase text-stone/55",
   searchInputWrapper: "relative",
   searchIcon: "absolute left-4 top-1/2 -translate-y-1/2 text-stone/35",
   searchInput:
@@ -950,7 +953,8 @@ export const propertiesStyles = {
   priceHeader: "flex justify-between items-center mb-3",
   priceValue: "text-brass font-semibold text-[0.82rem] tracking-[0.04em]",
   priceSlider: "w-full accent-[#c8923b] cursor-pointer",
-  priceLabels: "flex justify-between mt-2 text-stone/35 text-[0.68rem] tracking-[0.06em]",
+  priceLabels:
+    "flex justify-between mt-2 text-stone/35 text-[0.68rem] tracking-[0.06em]",
   checkboxGroup: "flex flex-col gap-3",
   checkboxLabel:
     "flex items-center gap-3 cursor-pointer text-sm text-stone/70 hover:text-stone transition-colors",
@@ -959,7 +963,8 @@ export const propertiesStyles = {
   bhkButton:
     "min-w-[52px] px-3 py-2.5 rounded-lg text-[0.72rem] font-semibold tracking-[0.06em] cursor-pointer transition-all duration-200 border",
   bhkButtonActive: "border-brass/60 bg-brass/15 text-brass",
-  bhkButtonInactive: "border-stone/10 bg-night/40 text-stone/55 hover:border-stone/25 hover:text-stone/80",
+  bhkButtonInactive:
+    "border-stone/10 bg-night/40 text-stone/55 hover:border-stone/25 hover:text-stone/80",
 
   // Main content
   mainContent: "min-w-0",
@@ -971,23 +976,28 @@ export const propertiesStyles = {
     "flex items-center justify-between md:justify-end gap-4 sm:gap-6 w-full md:w-auto",
   viewModeToggle:
     "flex gap-1.5 p-1 bg-night/60 border border-stone/10 rounded-xl max-sm:hidden",
-  viewModeButton: "p-2.5 rounded-lg border-none cursor-pointer transition-colors",
+  viewModeButton:
+    "p-2.5 rounded-lg border-none cursor-pointer transition-colors",
   viewModeActive: "bg-stone/10 text-brass",
   viewModeInactive: "bg-transparent text-stone/35 hover:text-stone/70",
   sortControl: "flex items-center gap-3",
-  sortLabel: "text-[0.68rem] tracking-[0.14em] uppercase text-stone/45 whitespace-nowrap",
+  sortLabel:
+    "text-[0.68rem] tracking-[0.14em] uppercase text-stone/45 whitespace-nowrap",
   sortSelect:
     "py-2.5 px-4 bg-night/60 border border-stone/10 rounded-xl text-sm font-medium cursor-pointer outline-none text-stone/85 focus:border-brass/40 appearance-auto min-w-[168px]",
 
   // Skeleton loading
   skeletonGrid: "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6",
-  skeletonCard: "h-[400px] rounded-2xl bg-stone/5 border border-stone/10 animate-pulse",
+  skeletonCard:
+    "h-[400px] rounded-2xl bg-stone/5 border border-stone/10 animate-pulse",
 
   // Error state
-  errorContainer: "p-12 sm:p-16 text-center bg-night-2/60 rounded-2xl border border-red-400/15",
+  errorContainer:
+    "p-12 sm:p-16 text-center bg-night-2/60 rounded-2xl border border-red-400/15",
   errorIcon: "text-red-400 mb-4 mx-auto",
   errorTitle: "text-stone mb-2 font-serif text-2xl",
-  errorButton: "inline-flex items-center justify-center mt-4 px-6 py-3 rounded-xl border border-stone/20 text-stone/80 hover:border-brass/50 hover:text-brass transition-colors text-[0.72rem] tracking-[0.14em] uppercase font-semibold",
+  errorButton:
+    "inline-flex items-center justify-center mt-4 px-6 py-3 rounded-xl border border-stone/20 text-stone/80 hover:border-brass/50 hover:text-brass transition-colors text-[0.72rem] tracking-[0.14em] uppercase font-semibold",
 
   // Empty state
   emptyContainer:
@@ -997,23 +1007,27 @@ export const propertiesStyles = {
   emptyIcon: "text-stone/35",
   emptyTitle: "font-serif text-3xl text-stone mb-3",
   emptyText: "text-stone/55 max-w-md mx-auto mb-8 leading-relaxed",
-  emptyButton: "inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-brass text-night font-semibold text-[0.72rem] tracking-[0.14em] uppercase hover:bg-[#d9a24a] transition-colors",
+  emptyButton:
+    "inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-brass text-night font-semibold text-[0.72rem] tracking-[0.14em] uppercase hover:bg-[#d9a24a] transition-colors",
 
   // Property list
   propertyList: "grid gap-6 lg:gap-7",
-  propertyListGrid:
-    "grid-cols-1 sm:grid-cols-2 xl:grid-cols-3",
+  propertyListGrid: "grid-cols-1 sm:grid-cols-2 xl:grid-cols-3",
   propertyListList: "grid-cols-1",
 
   // Mobile overlay
-  mobileOverlay: "fixed inset-0 bg-night/70 backdrop-blur-[2px] z-[2004] lg:hidden",
+  mobileOverlay:
+    "fixed inset-0 bg-night/70 backdrop-blur-[2px] z-[2004] lg:hidden",
 };
 
 export const propertyDetailsStyles = {
-  pageContainer: "bg-night min-h-screen pb-24 pt-28 md:pt-32 text-stone font-sans",
+  pageContainer:
+    "bg-night min-h-screen pb-24 pt-28 md:pt-32 text-stone font-sans",
   mainContainer: "mx-auto max-w-350 px-4 sm:px-6 lg:px-10 pt-4",
-  breadcrumbs: "flex items-center flex-wrap gap-2 text-[0.72rem] tracking-[0.14em] uppercase text-stone/45 mb-6",
-  breadcrumbLink: "text-inherit no-underline hover:text-brass transition-colors",
+  breadcrumbs:
+    "flex items-center flex-wrap gap-2 text-[0.72rem] tracking-[0.14em] uppercase text-stone/45 mb-6",
+  breadcrumbLink:
+    "text-inherit no-underline hover:text-brass transition-colors",
   breadcrumbCurrent: "text-stone/85 font-semibold break-words max-w-full",
   galleryContainer: "property-gallery-container mb-8",
   galleryGrid:
@@ -1079,7 +1093,8 @@ export const propertyDetailsStyles = {
   statIcon: "text-brass mb-1.5 mx-auto",
   statValue:
     "font-serif font-bold text-[0.95rem] text-stone capitalize break-words whitespace-normal leading-snug",
-  statLabel: "text-[0.6rem] text-stone/45 uppercase font-semibold tracking-widest",
+  statLabel:
+    "text-[0.6rem] text-stone/45 uppercase font-semibold tracking-widest",
   descriptionSection: "mb-10 min-w-0",
   sectionTitle: "font-serif text-2xl font-bold text-stone mb-4",
   descriptionText:
@@ -1094,7 +1109,8 @@ export const propertyDetailsStyles = {
   sidebarColumn: "sidebar-column min-w-0",
   priceCard:
     "bg-brass text-night p-6 rounded-[18px] mb-6 shadow-[0_10px_30px_rgba(200,146,59,0.18)]",
-  priceCardLabel: "text-[0.68rem] tracking-[0.16em] opacity-80 font-semibold uppercase mb-2",
+  priceCardLabel:
+    "text-[0.68rem] tracking-[0.16em] opacity-80 font-semibold uppercase mb-2",
   priceCardValue:
     "font-serif text-[2.25rem] font-bold my-1 break-words whitespace-normal leading-tight",
   priceCardPeriod: "text-base font-normal opacity-80",
@@ -1126,14 +1142,16 @@ export const propertyDetailsStyles = {
   inquirySubmitButton:
     "inline-flex items-center justify-center w-full p-3.5 rounded-xl bg-brass text-night font-semibold text-[0.72rem] tracking-[0.14em] uppercase hover:bg-[#d9a24a] transition-colors",
   inquirySuccessMessage: "text-sage text-xs mt-2 text-center",
-  inquiryDisabledMessage: "text-center p-4 bg-night/60 border border-stone/10 rounded-xl",
+  inquiryDisabledMessage:
+    "text-center p-4 bg-night/60 border border-stone/10 rounded-xl",
   inquiryDisabledText:
     "text-[0.875rem] text-stone/60 break-words whitespace-normal",
   inquiryLoginButton:
     "inline-flex items-center justify-center mt-2 w-full py-3.5 px-5 rounded-xl bg-brass text-night font-semibold text-[0.72rem] tracking-[0.14em] uppercase hover:bg-[#d9a24a] transition-colors",
   additionalDetails:
     "additional-details bg-night-2/80 backdrop-blur-sm p-8 rounded-[18px] border border-stone/10 mt-12 min-w-0",
-  detailsTitle: "font-serif text-2xl font-bold text-stone mb-6 border-b border-stone/10 pb-3",
+  detailsTitle:
+    "font-serif text-2xl font-bold text-stone mb-6 border-b border-stone/10 pb-3",
   detailsGrid:
     "details-grid-row grid grid-cols-2 gap-8 max-sm:grid-cols-1 max-sm:gap-0",
   detailRow:
@@ -1144,7 +1162,8 @@ export const propertyDetailsStyles = {
     "text-stone font-semibold capitalize text-right max-w-[60%] break-words whitespace-normal",
   similarSection: "mt-16",
   similarHeader: "flex justify-between items-end mb-8 flex-wrap gap-4",
-  similarTitle: "font-serif text-[clamp(1.8rem,3.6vw,3rem)] font-bold text-stone mb-1 leading-[1.08]",
+  similarTitle:
+    "font-serif text-[clamp(1.8rem,3.6vw,3rem)] font-bold text-stone mb-1 leading-[1.08]",
   similarSubtitle: "text-stone/55 text-[0.9375rem]",
   similarAllLink:
     "inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-xl border border-stone/20 text-stone/80 hover:border-brass/50 hover:text-brass transition-colors text-[0.72rem] font-semibold tracking-[0.14em] uppercase",
@@ -1253,42 +1272,50 @@ export const resetPasswordStyles = {
 
 export const registerStyles = {
   // Layout
-  pageWrapper: "bg-bg-alt min-h-screen pt-32 max-lg:pt-28",
+  pageWrapper: "min-h-screen bg-night pt-28 text-stone font-sans",
   container:
-    "container flex justify-center items-center pt-8 pb-16 sm:pt-4 sm:pb-8",
+    "mx-auto flex max-w-[1200px] items-center justify-center px-4 pt-8 pb-16 sm:px-6 sm:pt-4 sm:pb-8",
 
   // Form card
   formCard:
-    "glass fade-in w-full max-w-[500px] p-10 sm:p-6 rounded-3xl sm:rounded-2xl shadow-card",
-  heading: "text-[2rem] sm:text-2xl font-bold text-center mb-2 text-primary",
-  subheading: "text-center text-text-muted mb-8",
+    "w-full max-w-[500px] rounded-[18px] border border-stone/15 bg-night-2 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.5)] sm:p-10",
+  heading:
+    "mb-2 text-center font-serif text-2xl font-bold text-stone sm:text-[2rem]",
+  subheading: "mb-8 text-center text-[0.95rem] text-stone/60",
 
   // Messages
   errorMessage:
-    "p-3 bg-red-100 text-red-600 rounded-lg mb-4 text-sm text-center",
+    "mb-4 rounded-xl border border-red-400/20 bg-red-500/10 p-3 text-center text-sm text-red-300",
   successMessage:
-    "p-3 bg-green-100 text-green-600 rounded-lg mb-4 text-sm text-center",
+    "mb-4 rounded-xl border border-sage/30 bg-sage/10 p-3 text-center text-sm text-sage",
 
   // Form
   form: "flex flex-col gap-5 sm:gap-4",
-  label: "block mb-2 font-medium",
+  label: "mb-2 block text-sm font-medium text-stone/80",
   input:
-    "w-full py-3 px-4 rounded-lg border border-border outline-none focus:border-primary transition-colors",
+    "w-full rounded-xl border border-stone/10 bg-night/60 px-4 py-3 text-sm text-stone outline-none transition-colors placeholder:text-stone/30 focus:border-brass/50 focus:ring-1 focus:ring-brass/30",
+  passwordWrapper: "relative",
+  passwordInput:
+    "w-full rounded-xl border border-stone/10 bg-night/60 py-3 pl-4 pr-11 text-sm text-stone outline-none transition-colors placeholder:text-stone/30 focus:border-brass/50 focus:ring-1 focus:ring-brass/30",
+  passwordToggle:
+    "absolute right-3 top-1/2 flex -translate-y-1/2 cursor-pointer items-center border-none bg-transparent p-0 text-stone/50 transition-colors hover:text-brass",
 
   // Role selection
   roleContainer: "flex gap-4",
   roleLabelBase:
-    "flex-1 cursor-pointer p-3 rounded-lg border-2 text-center transition-all duration-200",
-  roleLabelActive: "border-primary bg-secondary",
-  roleLabelInactive: "border-border bg-white",
+    "flex-1 cursor-pointer rounded-xl border p-3 text-center text-sm font-semibold transition-all duration-200",
+  roleLabelActive: "border-brass/60 bg-brass/15 text-brass",
+  roleLabelInactive:
+    "border-stone/10 bg-night/40 text-stone/60 hover:border-stone/25 hover:text-stone/85",
   hiddenRadio: "hidden",
 
   // Submit button
-  submitButton: "btn btn-primary p-3.5 text-base mt-2",
+  submitButton:
+    "mt-2 inline-block w-full cursor-pointer rounded-full border-0 bg-brass px-[1.4rem] py-[0.8rem] font-sans text-[0.95rem] font-semibold text-night transition-transform duration-200 hover:scale-105 disabled:cursor-not-allowed disabled:opacity-60",
 
   // Footer
-  footerText: "text-center mt-8 text-text-muted",
-  loginLink: "text-primary font-semibold hover:underline",
+  footerText: "mt-8 text-center text-sm text-stone/60",
+  loginLink: "font-semibold text-brass no-underline transition-colors hover:text-sage",
 };
 
 export const verifyEmailStyles = {
