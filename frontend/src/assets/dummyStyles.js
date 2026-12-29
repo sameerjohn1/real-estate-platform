@@ -1319,21 +1319,24 @@ export const registerStyles = {
 };
 
 export const verifyEmailStyles = {
-  pageContainer: "bg-bg-alt min-h-screen pt-32 max-lg:pt-28",
-  containerCenter: "container flex justify-center items-center pt-16 sm:pt-8",
-  card: "glass fade-in w-full max-w-[450px] p-10 sm:p-6 rounded-3xl sm:rounded-2xl shadow-card",
-  title: "text-[2rem] sm:text-2xl font-bold text-center mb-2 text-primary",
-  subtitle: "text-center text-text-muted mb-8",
-  errorAlert: "p-3 bg-red-100 text-red-600 rounded-lg mb-4 text-sm text-center",
+  pageContainer: "min-h-screen bg-night pt-28 font-sans text-stone",
+  containerCenter:
+    "mx-auto flex max-w-[1200px] items-center justify-center px-4 pt-8 pb-16 sm:px-6 sm:pt-4 sm:pb-8",
+  card: "w-full max-w-[500px] rounded-[18px] border border-stone/15 bg-night-2 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.5)] sm:p-10",
+  title: "mb-2 text-center font-serif text-2xl font-bold text-stone sm:text-[2rem]",
+  subtitle: "mb-8 text-center text-[0.95rem] text-stone/60",
+  errorAlert:
+    "mb-4 rounded-xl border border-red-400/20 bg-red-500/10 p-3 text-center text-sm text-red-300",
   successAlert:
-    "p-3 bg-green-100 text-green-600 rounded-lg mb-4 text-sm text-center",
-  form: "flex flex-col gap-5",
-  label: "block mb-2 font-medium",
+    "mb-4 rounded-xl border border-sage/30 bg-sage/10 p-3 text-center text-sm text-sage",
+  form: "flex flex-col gap-5 sm:gap-4",
+  label: "mb-2 block text-sm font-medium text-stone/80",
   input:
-    "w-full py-3 px-4 rounded-lg border border-border outline-none focus:border-primary transition-colors",
+    "w-full rounded-xl border border-stone/10 bg-night/60 px-4 py-3 text-sm text-stone outline-none transition-colors placeholder:text-stone/30 focus:border-brass/50 focus:ring-1 focus:ring-brass/30",
   codeInput:
-    "w-full py-3 px-4 rounded-lg border border-border outline-none focus:border-primary transition-colors text-center text-2xl tracking-[0.5em]",
-  submitButton: "btn btn-primary p-3.5 text-base mt-2",
+    "w-full rounded-xl border border-stone/10 bg-night/60 px-4 py-3 text-center text-2xl tracking-[0.4em] text-stone outline-none transition-colors placeholder:text-stone/30 focus:border-brass/50 focus:ring-1 focus:ring-brass/30",
+  submitButton:
+    "mt-2 inline-block w-full cursor-pointer rounded-full border-0 bg-brass px-[1.4rem] py-[0.8rem] font-sans text-[0.95rem] font-semibold text-night transition-transform duration-200 hover:scale-105 disabled:cursor-not-allowed disabled:opacity-60",
 };
 
 export const adminLayoutStyles = {
