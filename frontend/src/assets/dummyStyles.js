@@ -1233,21 +1233,31 @@ export const forgotPasswordStyles = {
 };
 
 export const loginStyles = {
-  pageContainer: "bg-bg-alt min-h-screen pt-32 max-lg:pt-28",
-  containerCenter: "container flex justify-center items-center pt-16 sm:pt-8",
-  card: "glass fade-in w-full max-w-[450px] p-10 sm:p-6 rounded-3xl sm:rounded-2xl shadow-card",
-  title: "text-[2rem] sm:text-2xl font-bold text-center mb-2 text-primary",
-  subtitle: "text-center text-text-muted mb-8",
-  errorAlert: "p-3 bg-red-100 text-red-600 rounded-lg mb-4 text-sm text-center",
-  form: "flex flex-col gap-5",
-  label: "block mb-2 font-medium",
+  pageContainer: "min-h-screen bg-night pt-28 font-sans text-stone",
+  containerCenter:
+    "mx-auto flex max-w-[1200px] items-center justify-center px-4 pt-8 pb-16 sm:px-6 sm:pt-4 sm:pb-8",
+  card: "w-full max-w-[500px] rounded-[18px] border border-stone/15 bg-night-2 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.5)] sm:p-10",
+  title:
+    "mb-2 text-center font-serif text-2xl font-bold text-stone sm:text-[2rem]",
+  subtitle: "mb-8 text-center text-[0.95rem] text-stone/60",
+  errorAlert:
+    "mb-4 rounded-xl border border-red-400/20 bg-red-500/10 p-3 text-center text-sm text-red-300",
+  form: "flex flex-col gap-5 sm:gap-4",
+  label: "mb-2 block text-sm font-medium text-stone/80",
   input:
-    "w-full py-3 px-4 rounded-lg border border-border outline-none focus:border-primary transition-colors",
-  passwordHeader: "flex justify-between items-center mb-2",
-  forgotLink: "text-sm text-primary font-medium hover:underline",
-  submitButton: "btn btn-primary p-3.5 text-base mt-2",
-  footerText: "text-center mt-8 text-text-muted",
-  registerLink: "text-primary font-semibold hover:underline",
+    "w-full rounded-xl border border-stone/10 bg-night/60 px-4 py-3 text-sm text-stone outline-none transition-colors placeholder:text-stone/30 focus:border-brass/50 focus:ring-1 focus:ring-brass/30",
+  passwordHeader: "mb-2 flex items-center justify-between",
+  forgotLink:
+    "text-xs font-medium text-brass transition-colors hover:text-sage hover:underline",
+  passwordWrapper: "relative",
+  passwordInput:
+    "w-full rounded-xl border border-stone/10 bg-night/60 py-3 pl-4 pr-11 text-sm text-stone outline-none transition-colors placeholder:text-stone/30 focus:border-brass/50 focus:ring-1 focus:ring-brass/30",
+  passwordToggle:
+    "absolute right-3 top-1/2 flex -translate-y-1/2 cursor-pointer items-center border-none bg-transparent p-0 text-stone/50 transition-colors hover:text-brass",
+  submitButton:
+    "mt-2 inline-block w-full cursor-pointer rounded-full border-0 bg-brass px-[1.4rem] py-[0.8rem] font-sans text-[0.95rem] font-semibold text-night transition-transform duration-200 hover:scale-105 disabled:cursor-not-allowed disabled:opacity-60",
+  footerText: "mt-8 text-center text-sm text-stone/60",
+  registerLink: "font-semibold text-brass no-underline transition-colors hover:text-sage",
 };
 
 export const resetPasswordStyles = {

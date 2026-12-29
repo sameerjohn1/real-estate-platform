@@ -31,7 +31,7 @@ const VerifyEmail = () => {
         code,
       });
 
-      if (res.data.success) {
+      if (res.status === 200) {
         setSuccess("Email verified successfully! Redirecting to login...");
         setTimeout(() => {
           navigate("/login");
@@ -39,7 +39,7 @@ const VerifyEmail = () => {
       }
     } catch (err) {
       setError(
-        err.response?.data.message || "Verification failed. Please try again",
+        err.response?.data?.message || "Verification failed. Please try again",
       );
     } finally {
       setIsLoading(false);
