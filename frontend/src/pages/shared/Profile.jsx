@@ -114,7 +114,9 @@ const Profile = () => {
       setRemoveProfilePic(false);
       setPreview(dataUrl);
     } catch {
-      setError("Could not process the selected image. Please try another file.");
+      setError(
+        "Could not process the selected image. Please try another file.",
+      );
       if (fileInputRef.current) fileInputRef.current.value = "";
     }
   };
@@ -126,6 +128,20 @@ const Profile = () => {
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
+  const sendProfileUpdate = (withImage) => {
+    const data = new FormData();
+    data.append("name", form.name.trim());
+    data.append("phone", form.phone.trim());
+    data.append("address", form.address.trim());
+    if (withImage && selectedFile) data.append("profilePic", selectedFile);
+    if (removeProfilePic && profile.profilePic) {
+      data.append("removeProfilePic", "true");
+    }
+    return axios.put(`${API_URL}/api/user/profile`, data, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  };
+
   const handleSave = async (e) => {
     e.preventDefault();
     setSaving(true);
@@ -133,28 +149,42 @@ const Profile = () => {
     setSuccess("");
 
     try {
-      const data = new FormData();
-      data.append("name", form.name.trim());
-      data.append("phone", form.phone.trim());
-      data.append("address", form.address.trim());
-      if (removeProfilePic && profile.profilePic) {
-        data.append("removeProfilePic", "true");
-      }
+      let res;
+      let serverUploadFailed = false;
 
-      const res = await axios.put(`${API_URL}/api/user/profile`, data, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      if (selectedFile) {
+        try {
+          res = await sendProfileUpdate(true);
+        } catch (err) {
+          if ([400, 403, 500].includes(err.response?.status)) {
+            serverUploadFailed = true;
+            res = await sendProfileUpdate(false);
+          } else {
+            throw err;
+          }
+        }
+      } else {
+        res = await sendProfileUpdate(false);
+      }
 
       if (res.data.success) {
         const updatedUser = res.data.user;
         const userId = updatedUser._id || user?._id;
 
-        if (preview) {
-          if (!setLocalAvatar(userId, preview)) {
-            setError("Profile picture saved, but could not persist in browser storage.");
-          } else {
+        if (serverUploadFailed) {
+          if (setLocalAvatar(userId, preview)) {
             setLocalAvatarState(preview);
+            setError(
+              "Details saved, but the image could not be uploaded to the server. It is saved on this device only.",
+            );
+          } else {
+            setError(
+              "Details saved, but the image could not be uploaded or stored on this device.",
+            );
           }
+        } else if (updatedUser.profilePic) {
+          removeLocalAvatar(userId);
+          setLocalAvatarState(null);
         } else if (removeProfilePic) {
           removeLocalAvatar(userId);
           setLocalAvatarState(null);
@@ -257,15 +287,15 @@ const Profile = () => {
                   </button>
                   {(profile.profilePic || localAvatar || preview) &&
                     !removeProfilePic && (
-                    <button
-                      type="button"
-                      onClick={handleRemovePic}
-                      className={s.removeButton}
-                      aria-label="Remove profile picture"
-                    >
-                      <HiTrash size={18} />
-                    </button>
-                  )}
+                      <button
+                        type="button"
+                        onClick={handleRemovePic}
+                        className={s.removeButton}
+                        aria-label="Remove profile picture"
+                      >
+                        <HiTrash size={18} />
+                      </button>
+                    )}
                 </>
               )}
             </div>
@@ -294,7 +324,7 @@ const Profile = () => {
                 ) : removeProfilePic ? (
                   "Profile picture will be removed on save."
                 ) : (
-                  "Click the camera icon to set a profile picture (max 5 MB, saved on this device)."
+                  "Click the camera icon to upload a profile picture (max 5 MB)."
                 )}
               </div>
               <div>
