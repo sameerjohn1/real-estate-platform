@@ -707,46 +707,51 @@ export const contactStyles = {
 export const profileStyles = {
   containerWrapper: (role) =>
     role !== "seller"
-      ? "bg-bg-alt min-h-screen pt-32 max-lg:pt-28"
-      : "bg-transparent min-h-auto",
+      ? "min-h-screen bg-night px-4 pb-16 pt-32 text-stone max-lg:pt-28"
+      : "min-h-auto bg-transparent text-stone",
   mainContainer: (role) =>
-    `container fade-in max-w-[800px] mb-16 ${role !== "seller" ? "mx-auto pt-12" : "mx-0 pt-0"}`,
-  header: "mb-12 md:text-center md:mb-8",
-  pageTitle: "text-[2.5rem] mb-2 md:text-[2rem]",
-  pageSubtitle: "text-text-muted",
-  card: "card-premium p-12 md:p-6",
+    `mx-auto mb-16 w-full max-w-[860px] ${role !== "seller" ? "pt-8" : "pt-0"}`,
+  header: "mb-10 text-center md:mb-12",
+  pageTitle: "font-serif text-[2.5rem] font-bold text-stone md:text-[2rem]",
+  pageSubtitle: "mt-2 text-stone/65",
+  card:
+    "rounded-3xl border border-[rgba(233,228,218,0.12)] bg-[rgba(22,41,58,0.72)] p-8 shadow-[0_20px_50px_rgba(0,0,0,0.25)] backdrop-blur-[10px] md:p-12",
   profileHeader:
-    "flex flex-col md:flex-row items-center gap-4 md:gap-8 mb-10 md:mb-16 text-center md:text-left",
+    "mb-10 flex flex-col items-center gap-4 text-center md:mb-14 md:flex-row md:gap-8 md:text-left",
   avatarSection: "relative",
   avatarWrapper:
-    "w-[120px] h-[120px] rounded-[2.5rem] bg-primary-light overflow-hidden flex items-center justify-center text-[3rem] font-bold text-primary border-4 border-white shadow-lg",
-  avatarImage: "w-full h-full object-cover",
-  avatarPlaceholder: "text-primary opacity-60",
+    "flex h-[120px] w-[120px] items-center justify-center overflow-hidden rounded-[2.5rem] border-4 border-night-2 bg-brass/15 text-[3rem] font-bold text-brass shadow-lg",
+  avatarImage: "h-full w-full object-cover",
+  avatarPlaceholder: "text-brass/70",
   uploadButton:
-    "absolute -bottom-2.5 -right-2.5 bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center cursor-pointer shadow-[0_4px_10px_rgba(0,0,0,0.2)] border-4 border-white z-10 hover:bg-primary-dark transition-colors",
+    "absolute -bottom-2.5 -right-2.5 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-4 border-night-2 bg-brass text-night shadow-[0_4px_10px_rgba(0,0,0,0.25)] transition-colors hover:bg-[#d9a34a]",
   removeButton:
-    "absolute -top-2.5 -right-2.5 bg-red-500 text-white w-10 h-10 rounded-full flex items-center justify-center cursor-pointer shadow-[0_4px_10px_rgba(0,0,0,0.2)] border-4 border-white z-10 hover:bg-red-600 transition-colors",
-  userName: "text-[1.75rem] mb-1 break-all sm:break-normal",
+    "absolute -right-2.5 -top-2.5 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-4 border-night-2 bg-red-500 text-white shadow-[0_4px_10px_rgba(0,0,0,0.25)] transition-colors hover:bg-red-600",
+  userName: "mb-1 break-all font-serif text-[1.75rem] font-semibold text-stone sm:break-normal",
   roleBadge:
-    "badge badge-sale bg-primary-light text-primary px-4 py-2 rounded-xl",
-  errorMessage: "p-4 bg-red-100 text-red-600 rounded-xl mb-8",
+    "inline-flex rounded-xl border border-brass/30 bg-brass/10 px-4 py-2 text-sm font-semibold capitalize text-brass",
+  errorMessage:
+    "mb-8 rounded-xl border border-red-400/20 bg-red-500/10 p-4 text-red-300",
   editForm: "flex flex-col gap-8",
-  label: "block mb-2 text-sm font-semibold",
+  label: "mb-2 block text-sm font-semibold text-stone/85",
   input:
-    "w-full p-3.5 rounded-xl border border-border outline-none focus:border-primary transition-colors",
+    "w-full rounded-xl border border-stone/15 bg-night/40 p-3.5 text-stone outline-none transition-colors placeholder:text-stone/35 focus:border-brass/70",
   textarea:
-    "w-full h-[100px] p-3.5 rounded-xl border border-border outline-none resize-none focus:border-primary transition-colors",
-  formActions: "flex flex-col md:flex-row gap-4 mt-4",
-  saveButton: "btn btn-primary flex-1 flex items-center justify-center gap-2",
-  cancelButton: "btn btn-outline flex-1 flex items-center justify-center gap-2",
-  infoSection: "flex flex-col gap-10",
-  infoItem: "flex items-center gap-6",
+    "h-[110px] w-full resize-none rounded-xl border border-stone/15 bg-night/40 p-3.5 text-stone outline-none transition-colors placeholder:text-stone/35 focus:border-brass/70",
+  formActions: "mt-4 flex flex-col gap-4 md:flex-row",
+  saveButton:
+    "inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-brass px-6 py-3.5 font-semibold text-night transition-transform hover:scale-[1.02] disabled:opacity-60",
+  cancelButton:
+    "inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-stone/20 bg-transparent px-6 py-3.5 font-semibold text-stone transition-colors hover:border-brass/50 hover:text-brass",
+  infoSection: "flex flex-col gap-8",
+  infoItem: "flex items-center gap-5",
   infoIcon:
-    "w-12 h-12 rounded-2xl bg-[#f8fafc] flex items-center justify-center text-primary shrink-0",
-  infoLabel: "text-sm text-text-muted mb-0.5",
-  infoValue: "font-semibold break-all sm:break-normal",
-  editButtonWrapper: "mt-8 pt-8 border-t border-border",
-  editProfileButton: "btn btn-primary px-10 py-3.5",
+    "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brass/10 text-brass",
+  infoLabel: "mb-0.5 text-sm text-stone/55",
+  infoValue: "break-all font-semibold text-stone sm:break-normal",
+  editButtonWrapper: "mt-8 border-t border-stone/10 pt-8",
+  editProfileButton:
+    "inline-flex items-center justify-center rounded-full bg-brass px-10 py-3.5 font-semibold text-night transition-transform hover:scale-[1.02]",
 };
 
 export const landingPageStyles = {

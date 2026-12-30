@@ -106,13 +106,20 @@ export default function Navbar() {
                       {user.email}
                     </p>
                   </div>
+                  <Link
+                    to="/profile"
+                    onClick={() => setUserMenuOpen(false)}
+                    className="mt-3 block rounded-xl px-3 py-2.5 text-sm font-medium text-stone/85 no-underline transition-colors hover:bg-brass/10 hover:text-brass"
+                  >
+                    Profile
+                  </Link>
                   <button
                     type="button"
                     onClick={() => {
                       setUserMenuOpen(false);
                       logout();
                     }}
-                    className="mt-3 w-full cursor-pointer rounded-full bg-brass px-4 py-2.5 text-sm font-semibold text-night transition-transform hover:scale-[1.02]"
+                    className="mt-2 w-full cursor-pointer rounded-full bg-brass px-4 py-2.5 text-sm font-semibold text-night transition-transform hover:scale-[1.02]"
                   >
                     Logout
                   </button>
@@ -205,6 +212,13 @@ export default function Navbar() {
                     </p>
                   </div>
                 </div>
+                <Link
+                  to="/profile"
+                  onClick={closeMenu}
+                  className="rounded-xl px-4 py-3 text-sm text-stone/80 no-underline transition-colors hover:bg-brass/10 hover:text-brass"
+                >
+                  Profile
+                </Link>
                 <button
                   type="button"
                   onClick={() => {
