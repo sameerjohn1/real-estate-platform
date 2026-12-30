@@ -2,6 +2,7 @@
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { getLocalAvatar } from "../utils/localAvatar";
 
 export default function Navbar() {
   const { scrollY } = useScroll();
@@ -26,6 +27,7 @@ export default function Navbar() {
     .trim()
     .charAt(0)
     .toUpperCase();
+  const avatarSrc = user?.profilePic || getLocalAvatar(user?._id);
 
   const links = user
     ? [
@@ -90,11 +92,19 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setUserMenuOpen((v) => !v)}
-                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-brass/50 bg-brass/15 font-semibold text-brass"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-brass/50 bg-brass/15 font-semibold text-brass"
                 aria-label="Open user menu"
                 aria-expanded={userMenuOpen}
               >
-                {avatar}
+                {avatarSrc ? (
+                  <img
+                    src={avatarSrc}
+                    alt={user.name || "Profile"}
+                    className="h-full w-full rounded-full object-cover"
+                  />
+                ) : (
+                  avatar
+                )}
               </button>
               {userMenuOpen && (
                 <div className="absolute right-0 top-[calc(100%+0.75rem)] w-64 rounded-2xl border border-[rgba(233,228,218,0.15)] bg-[rgba(14,26,36,0.96)] p-3 shadow-2xl backdrop-blur-[14px]">
@@ -106,13 +116,20 @@ export default function Navbar() {
                       {user.email}
                     </p>
                   </div>
+                  <Link
+                    to="/profile"
+                    onClick={() => setUserMenuOpen(false)}
+                    className="mt-3 block rounded-xl px-3 py-2.5 text-sm font-medium text-stone/85 no-underline transition-colors hover:bg-brass/10 hover:text-brass"
+                  >
+                    Profile
+                  </Link>
                   <button
                     type="button"
                     onClick={() => {
                       setUserMenuOpen(false);
                       logout();
                     }}
-                    className="mt-3 w-full cursor-pointer rounded-full bg-brass px-4 py-2.5 text-sm font-semibold text-night transition-transform hover:scale-[1.02]"
+                    className="mt-2 w-full cursor-pointer rounded-full bg-brass px-4 py-2.5 text-sm font-semibold text-night transition-transform hover:scale-[1.02]"
                   >
                     Logout
                   </button>
@@ -193,8 +210,16 @@ export default function Navbar() {
             {user ? (
               <div className="flex flex-col gap-3">
                 <div className="flex items-center gap-3 px-2">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-brass/50 bg-brass/15 font-semibold text-brass">
-                    {avatar}
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-brass/50 bg-brass/15 font-semibold text-brass">
+                    {avatarSrc ? (
+                      <img
+                        src={avatarSrc}
+                        alt={user.name || "Profile"}
+                        className="h-full w-full rounded-full object-cover"
+                      />
+                    ) : (
+                      avatar
+                    )}
                   </div>
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-stone">
@@ -205,6 +230,13 @@ export default function Navbar() {
                     </p>
                   </div>
                 </div>
+                <Link
+                  to="/profile"
+                  onClick={closeMenu}
+                  className="rounded-xl px-4 py-3 text-sm text-stone/80 no-underline transition-colors hover:bg-brass/10 hover:text-brass"
+                >
+                  Profile
+                </Link>
                 <button
                   type="button"
                   onClick={() => {
