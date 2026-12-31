@@ -1400,9 +1400,9 @@ export const adminSidebarStyles = {
 
 export const dashboardNavbarStyles = {
   header:
-    "h-[64px] bg-white/70 backdrop-blur-[12px] border-b border-white/20 flex items-center px-4 sticky top-0 z-[900] w-full gap-4 md:hidden",
+    "h-[64px] bg-night-2/90 backdrop-blur-[12px] border-b border-stone/10 flex items-center px-4 sticky top-0 z-[900] w-full gap-4 md:hidden",
   menuButton:
-    "bg-primary/5 border-none text-primary cursor-pointer flex items-center justify-center w-10 h-10 rounded-xl shrink-0",
+    "bg-brass/10 border-none text-brass cursor-pointer flex items-center justify-center w-10 h-10 rounded-xl shrink-0 transition-colors hover:bg-brass/20",
   logoContainer: "flex items-center overflow-hidden",
 };
 
