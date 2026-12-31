@@ -1378,11 +1378,11 @@ export const adminLayoutStyles = {
 
 export const adminSidebarStyles = {
   backdrop: (isOpen) =>
-    `fixed inset-0 w-full h-full bg-black/30 backdrop-blur-sm z-[950] transition-all duration-300 ${
+    `fixed inset-0 w-full h-full bg-night/70 backdrop-blur-sm z-[950] transition-all duration-300 ${
       isOpen ? "opacity-100 visible" : "opacity-0 invisible hidden md:block"
     }`,
   sidebar: (isOpen) =>
-    `fixed left-0 top-0 w-[260px] h-screen bg-white border-r border-[#f1f5f9] py-8 px-5 flex flex-col z-[1000] transition-transform duration-300 ${
+    `fixed left-0 top-0 w-[260px] h-screen bg-night-2 border-r border-stone/10 py-8 px-5 flex flex-col z-[1000] transition-transform duration-300 ${
       isOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
     }`,
   logoContainer: "px-3 mb-10 flex justify-between items-center",
@@ -1390,12 +1390,12 @@ export const adminSidebarStyles = {
   navLink: (isActive) =>
     `flex items-center gap-4 py-3.5 px-4 rounded-xl no-underline text-[0.9375rem] transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] ${
       isActive
-        ? "font-bold text-primary bg-primary-light"
-        : "font-medium text-[#64748b] hover:bg-gray-50"
+        ? "font-bold text-brass bg-brass/10"
+        : "font-medium text-stone/70 hover:bg-stone/10 hover:text-stone"
     }`,
-  logoutContainer: "border-t border-[#f1f5f9] pt-6 mt-auto",
+  logoutContainer: "border-t border-stone/10 pt-6 mt-auto",
   logoutButton:
-    "w-full flex items-center gap-4 py-3.5 px-4 rounded-xl border-none bg-transparent text-[0.9375rem] font-semibold text-[#dc2626] cursor-pointer transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] hover:bg-red-50",
+    "w-full flex items-center gap-4 py-3.5 px-4 rounded-xl border-none bg-transparent text-[0.9375rem] font-semibold text-red-300 cursor-pointer transition-all duration-200 ease-[cubic-bezier(0.4,0,0.2,1)] hover:bg-red-400/10 hover:text-red-200",
 };
 
 export const dashboardNavbarStyles = {
@@ -1486,10 +1486,10 @@ export const sellerSidebarStyles = {
 };
 
 export const logoStyles = {
-  link: "font-bold text-primary flex items-center gap-3 no-underline whitespace-nowrap",
+  link: "font-bold text-stone flex items-center gap-3 no-underline whitespace-nowrap",
   iconWrapper:
-    "bg-primary text-white p-2 rounded-[10px] flex items-center justify-center shadow-[0_4px_12px_rgba(13,110,89,0.2)]",
-  text: "tracking-[-0.02em] text-[#0d6e59] font-extrabold",
+    "bg-brass text-night p-2 rounded-[10px] flex items-center justify-center shadow-[0_4px_12px_rgba(200,146,59,0.35)]",
+  text: "tracking-[-0.02em] text-stone font-extrabold font-serif",
 };
 
 export const navbarStyles = {

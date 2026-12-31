@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { adminLayoutStyles as s } from '../assets/dummyStyles'
 import AdminSidebar from './AdminSidebar'
 import DashboardNavbar from './DashboardNavbar';
@@ -21,4 +21,4 @@ const AdminLayout = () => {
     )
 }
 
-export default AdminLayout
+export default AdminLayout;
