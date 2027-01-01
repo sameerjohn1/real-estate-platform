@@ -9,6 +9,7 @@ import ForgotPassword from "./pages/auth/ForgotPassword";
 import ResetPassword from "./pages/auth/ResetPassword";
 import Profile from "./pages/shared/Profile";
 import AdminLayout from "./components/AdminLayout";
+import AdminDashboard from "./pages/admin/AdminDashboard";
 
 const App = () => {
   return (
@@ -26,7 +27,9 @@ const App = () => {
 
         <Route path="/profile" element={<Profile />} />
 
-        <Route path="/admin-dashboard" element={<AdminLayout />} />
+        <Route element={<AdminLayout />} >
+          <Route path="/admin-dashboard" element={<AdminDashboard />} />
+        </Route>
 
 
       </Routes>

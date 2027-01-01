@@ -28,43 +28,51 @@ export const adminContactsStyles = {
 
 export const adminDashboardStyles = {
   // Loader
-  loaderFullPage: "loader-full-page",
-  loader: "loader",
+  loaderFullPage:
+    "min-h-[60vh] w-full flex items-center justify-center bg-night",
+  loader:
+    "w-10 h-10 rounded-full border-2 border-stone/20 border-t-brass animate-spin",
 
   // Header section
   headerContainer: "flex justify-between items-start mb-8 flex-wrap gap-6",
-  pageTitle: "text-[1.75rem] font-extrabold text-text-main mb-1",
-  pageSubtitle: "text-text-muted text-[0.9375rem]",
-  refreshButton: "btn btn-outline py-[0.6rem] px-5 text-[0.875rem] bg-white",
+  pageTitle: "text-[1.75rem] font-extrabold text-stone mb-1 tracking-tight",
+  pageSubtitle: "text-stone/60 text-[0.9375rem]",
+  refreshButton:
+    "py-[0.6rem] px-5 text-[0.875rem] font-semibold rounded-xl border border-brass/40 text-brass bg-brass/10 hover:bg-brass/20 transition-colors duration-200 cursor-pointer",
 
   // Stats grid & cards
   statsGrid: "grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-5 mb-12",
-  statCard: "card-premium p-6 flex flex-col gap-4",
+  statCard:
+    "bg-night-2/80 border border-stone/10 rounded-2xl p-6 flex flex-col gap-4 shadow-[0_8px_24px_rgba(0,0,0,0.18)] backdrop-blur-sm",
   statIconContainer:
     "w-11 h-11 rounded-[0.875rem] flex items-center justify-center",
-  statTitle: "text-[0.8125rem] font-semibold text-text-muted mb-1",
-  statValue: "text-[1.75rem] font-extrabold text-text-main",
+  statTitle: "text-[0.8125rem] font-semibold text-stone/55 mb-1",
+  statValue: "text-[1.75rem] font-extrabold text-stone",
 
   // Second grid (System Health & Admin Tools)
   secondGrid: "grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-8 mb-8",
 
   // System Health card
-  systemHealthCard: "card-premium p-6",
-  systemHealthTitle: "mb-5 text-[1.125rem] font-bold",
+  systemHealthCard:
+    "bg-night-2/80 border border-stone/10 rounded-2xl p-6 shadow-[0_8px_24px_rgba(0,0,0,0.18)] backdrop-blur-sm",
+  systemHealthTitle: "mb-5 text-[1.125rem] font-bold text-stone",
   servicesContainer: "flex flex-col gap-5",
-  serviceItem: "flex justify-between items-center",
-  serviceName: "text-[0.875rem] font-semibold",
+  serviceItem:
+    "flex justify-between items-center pb-4 border-b border-stone/10 last:border-b-0 last:pb-0",
+  serviceName: "text-[0.875rem] font-semibold text-stone/80",
   statusContainer: "flex items-center gap-2",
-  statusDot: "w-2 h-2 rounded-full bg-[#10b981]",
-  statusText: "text-[0.8125rem] text-[#10b981] font-bold",
+  statusDot:
+    "w-2 h-2 rounded-full bg-sage shadow-[0_0_0_3px_rgba(127,160,138,0.15)]",
+  statusText: "text-[0.8125rem] text-sage font-bold",
 
   // Admin Tools card
-  adminToolsCard: "card-premium p-6 bg-primary text-white",
-  adminToolsTitle: "mb-3 text-[1.125rem] font-bold",
-  adminToolsDesc: "text-[0.8125rem] mb-6 opacity-90",
-  adminToolsButtonsContainer: "flex flex-col gap-3",
+  adminToolsCard:
+    "bg-gradient-to-br from-brass/20 to-night-2 border border-brass/25 rounded-2xl p-6 text-stone shadow-[0_8px_24px_rgba(0,0,0,0.18)]",
+  adminToolsTitle: "mb-3 text-[1.125rem] font-bold text-stone",
+  adminToolsDesc: "text-[0.8125rem] mb-6 text-stone/70 leading-relaxed",
+  adminToolsButtonsContainer: "flex flex-col gap-3 mt-3",
   adminToolButton:
-    "btn bg-white/20 text-white w-full justify-start text-[0.875rem]",
+    "w-full text-left py-3 px-4 rounded-xl bg-stone/5 border border-stone/10 text-stone/85 text-[0.875rem] font-medium hover:bg-brass/15 hover:border-brass/30 hover:text-stone transition-colors duration-200 cursor-pointer",
 };
 
 export const adminInquiriesStyles = {
@@ -714,8 +722,7 @@ export const profileStyles = {
   header: "mb-10 text-center md:mb-12",
   pageTitle: "font-serif text-[2.5rem] font-bold text-stone md:text-[2rem]",
   pageSubtitle: "mt-2 text-stone/65",
-  card:
-    "rounded-3xl border border-[rgba(233,228,218,0.12)] bg-[rgba(22,41,58,0.72)] p-8 shadow-[0_20px_50px_rgba(0,0,0,0.25)] backdrop-blur-[10px] md:p-12",
+  card: "rounded-3xl border border-[rgba(233,228,218,0.12)] bg-[rgba(22,41,58,0.72)] p-8 shadow-[0_20px_50px_rgba(0,0,0,0.25)] backdrop-blur-[10px] md:p-12",
   profileHeader:
     "mb-10 flex flex-col items-center gap-4 text-center md:mb-14 md:flex-row md:gap-8 md:text-left",
   avatarSection: "relative",
@@ -727,7 +734,8 @@ export const profileStyles = {
     "absolute -bottom-2.5 -right-2.5 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-4 border-night-2 bg-brass text-night shadow-[0_4px_10px_rgba(0,0,0,0.25)] transition-colors hover:bg-[#d9a34a]",
   removeButton:
     "absolute -right-2.5 -top-2.5 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-4 border-night-2 bg-red-500 text-white shadow-[0_4px_10px_rgba(0,0,0,0.25)] transition-colors hover:bg-red-600",
-  userName: "mb-1 break-all font-serif text-[1.75rem] font-semibold text-stone sm:break-normal",
+  userName:
+    "mb-1 break-all font-serif text-[1.75rem] font-semibold text-stone sm:break-normal",
   roleBadge:
     "inline-flex rounded-xl border border-brass/30 bg-brass/10 px-4 py-2 text-sm font-semibold capitalize text-brass",
   errorMessage:
@@ -1268,7 +1276,8 @@ export const loginStyles = {
   submitButton:
     "mt-2 inline-block w-full cursor-pointer rounded-full border-0 bg-brass px-[1.4rem] py-[0.8rem] font-sans text-[0.95rem] font-semibold text-night transition-transform duration-200 hover:scale-105 disabled:cursor-not-allowed disabled:opacity-60",
   footerText: "mt-8 text-center text-sm text-stone/60",
-  registerLink: "font-semibold text-brass no-underline transition-colors hover:text-sage",
+  registerLink:
+    "font-semibold text-brass no-underline transition-colors hover:text-sage",
 };
 
 export const resetPasswordStyles = {
@@ -1344,7 +1353,8 @@ export const registerStyles = {
 
   // Footer
   footerText: "mt-8 text-center text-sm text-stone/60",
-  loginLink: "font-semibold text-brass no-underline transition-colors hover:text-sage",
+  loginLink:
+    "font-semibold text-brass no-underline transition-colors hover:text-sage",
 };
 
 export const verifyEmailStyles = {
@@ -1352,7 +1362,8 @@ export const verifyEmailStyles = {
   containerCenter:
     "mx-auto flex max-w-[1200px] items-center justify-center px-4 pt-8 pb-16 sm:px-6 sm:pt-4 sm:pb-8",
   card: "w-full max-w-[500px] rounded-[18px] border border-stone/15 bg-night-2 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.5)] sm:p-10",
-  title: "mb-2 text-center font-serif text-2xl font-bold text-stone sm:text-[2rem]",
+  title:
+    "mb-2 text-center font-serif text-2xl font-bold text-stone sm:text-[2rem]",
   subtitle: "mb-8 text-center text-[0.95rem] text-stone/60",
   errorAlert:
     "mb-4 rounded-xl border border-red-400/20 bg-red-500/10 p-3 text-center text-sm text-red-300",
