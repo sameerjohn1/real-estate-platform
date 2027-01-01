@@ -115,6 +115,26 @@ const AdminDashboard = () => {
           </div>
         ))}
       </div>
+
+      <div className={s.secondGrid}>
+        <div className={s.systemHealthCard}>
+          <h3 className={s.systemHealthTitle}>System Health</h3>
+
+          <div className={s.servicesContainer}>
+            {["Database", "Media Storage", "Auth Service", "API Gateway"].map(
+              (service, i) => (
+                <div key={i} className={s.serviceItem}>
+                  <div className={s.serviceName}>{service}</div>
+                  <div className={s.statusContainer}>
+                    <span className={s.statusDot}></span>
+                    <span className={s.statusText}>Online</span>
+                  </div>
+                </div>
+              ),
+            )}
+          </div>
+        </div>
+      </div>
     </>
   );
 };
