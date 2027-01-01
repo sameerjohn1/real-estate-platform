@@ -1,8 +1,14 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { adminDashboardStyles as s } from "../../assets/dummyStyles";
 import { useAuth } from "../../context/AuthContext";
 import axios from "axios";
 import API_URL from "../../config";
+import {
+  HiOutlineCheckCircle,
+  HiOutlineLibrary,
+  HiOutlineTicket,
+  HiOutlineUserGroup,
+} from "react-icons/hi";
 
 const AdminDashboard = () => {
   const [stats, setStats] = useState({
@@ -42,6 +48,37 @@ const AdminDashboard = () => {
     );
   }
 
+  const statCards = [
+    {
+      title: "Total Users",
+      value: stats.totalUsers || 0,
+      icon: HiOutlineUserGroup,
+      color: "#0d9488",
+      bg: "#ccfbf1",
+    },
+    {
+      title: "Total Properties",
+      value: stats.totalProperties || 0,
+      icon: HiOutlineLibrary,
+      color: "#f59e0b",
+      bg: "#fef3c7",
+    },
+    {
+      title: "Active Listings",
+      value: stats.activeListings || 0,
+      icon: HiOutlineTicket,
+      color: "#3b82f6",
+      bg: "#dbeafe",
+    },
+    {
+      title: "Sold Properties",
+      value: stats.soldProperties || 0,
+      icon: HiOutlineCheckCircle,
+      color: "#10b981",
+      bg: "#dcfce7",
+    },
+  ];
+
   return (
     <>
       <div className={s.headerContainer}>
@@ -51,6 +88,32 @@ const AdminDashboard = () => {
             Welcome back, administrator. Here's today's summary.
           </p>
         </div>
+
+        <button
+          onClick={() => {
+            setLoading(true);
+            window.location.reload();
+          }}
+          className={s.refreshButton}
+        >
+          Refresh Data
+        </button>
+      </div>
+
+      <div className={s.statsGrid}>
+        {statCards.map((card, i) => (
+          <div key={i} className={s.statCard}>
+            <div
+              className={s.statIconContainer}
+              style={{ backgroundColor: card.bg, color: card.color }}
+            >
+              <card.icon size={22} />
+            </div>
+
+            <div className={s.statTitle}>{card.title}</div>
+            <div className={s.statValue}>{card.value.toLocaleString()}</div>
+          </div>
+        ))}
       </div>
     </>
   );
