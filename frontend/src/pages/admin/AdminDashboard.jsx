@@ -134,6 +134,18 @@ const AdminDashboard = () => {
             )}
           </div>
         </div>
+
+        <div className={s.adminToolsCard}>
+          <h3 className={s.adminToolsTitle}>Admin Tools</h3>
+          <p className={s.adminToolsDesc}>
+            Quickly manage platform resources and tasks.
+          </p>
+          <div className={s.adminToolsButtonsContainer}>
+            <button className={s.adminToolButton}>System Logs</button>
+            <button className={s.adminToolButton}>DB Backups</button>
+            <button className={s.adminToolButton}>Settings</button>
+          </div>
+        </div>
       </div>
     </>
   );
