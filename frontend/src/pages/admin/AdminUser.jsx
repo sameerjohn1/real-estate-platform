@@ -55,6 +55,28 @@ const AdminUser = () => {
     return users.filter((user) => user.role === roleFilter);
   }, [users, roleFilter]);
 
+  //   to block a particular user
+  const handleBlock = async (id) => {
+    try {
+      const res = await axios.patch(
+        `${API_URL}/api/admin/users/${id}/block`,
+        {},
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        },
+      );
+      if (res.data.success) {
+        setUsers(
+          users.map((u) =>
+            u._id === id ? { ...u, isBlocked: res.data.isBlocked } : u,
+          ),
+        );
+      }
+    } catch (err) {
+      alert("Operation failed. Please try again.");
+    }
+  };
+
   return (
     <>
       <div className={s.containerHeader}>
