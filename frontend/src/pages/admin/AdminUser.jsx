@@ -77,6 +77,28 @@ const AdminUser = () => {
     }
   };
 
+  //   to delete a particular user
+  const handleDelete = async (id) => {
+    if (!window.confirm("Are you sure you want to delete this user?")) return;
+
+    try {
+      await axios.delete(`${API_URL}/api/admin/users/${id}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      setUsers(users.filter((u) => u._id !== id));
+    } catch (error) {
+      alert("Operation failed. Please try again.");
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="loader-full-page">
+        <div className="loader"></div>
+      </div>
+    );
+  }
+
   return (
     <>
       <div className={s.containerHeader}>
